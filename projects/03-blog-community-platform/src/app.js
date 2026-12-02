@@ -2,6 +2,12 @@ const express = require('express');
 const config = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
+const categoryRoutes = require('./routes/category.routes');
+const tagRoutes = require('./routes/tag.routes');
+const articleRoutes = require('./routes/article.routes');
+const commentRoutes = require('./routes/comment.routes');
+const moderationRoutes = require('./routes/moderation.routes');
+const { apiRateLimiter } = require('./middleware/rateLimiter');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -45,7 +51,8 @@ app.get('/', (req, res) => {
         articlesSearch: '/api/v1/articles/search',
         categories: '/api/v1/categories',
         tags: '/api/v1/tags',
-        comments: '/api/v1/comments'
+        comments: '/api/v1/comments',
+        moderation: '/api/v1/moderation/queue'
       }
     },
     'Welcome to Blog & Community Platform API'
@@ -56,8 +63,16 @@ app.get('/', (req, res) => {
 app.use('/health', healthRoutes);
 app.use('/api/v1/health', healthRoutes);
 
-// Authentication & user management routes
+// Apply global sliding-window rate limiter to v1 API routes
+app.use('/api/v1', apiRateLimiter);
+
+// Domain API routes
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/categories', categoryRoutes);
+app.use('/api/v1/tags', tagRoutes);
+app.use('/api/v1/articles', articleRoutes);
+app.use('/api/v1/comments', commentRoutes);
+app.use('/api/v1/moderation', moderationRoutes);
 
 // Catch unhandled routes (404)
 app.use(notFoundHandler);

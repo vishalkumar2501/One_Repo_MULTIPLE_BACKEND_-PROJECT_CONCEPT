@@ -3,6 +3,31 @@
 All notable changes across all backend projects in this repository will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+## [Days 27–36] - 2026-12-02
+
+### Added & Fixed
+- **Project 03 (Blog & Community Platform API) - Completed (Days 27–36)**:
+  - **AsyncHandler & Auth Middleware Fix (Day 27)**:
+    - Fixed missing `return` in `src/utils/asyncHandler.js` so async middleware promises can be cleanly awaited; verified all RBAC middleware unit tests (`authenticate`, `optionalAuth`, `authorize`, `requireMinRole`, `requirePermission`, `requireOwnerOrRole`).
+  - **Slugify, Reading Time & Validation Middleware (`src/utils/slugify.js`, `src/middleware/validate.js`)**:
+    - Added `slugify()`, `generateUniqueSlug()` collision resolver, `calculateReadingTime()`, `escapeRegex()`, and reusable Joi `validate` middleware.
+  - **Tag & Category Taxonomies (Day 28)**:
+    - Added `src/models/category.model.js`, `src/models/tag.model.js`, `src/validations/taxonomy.validation.js`, `src/controllers/category.controller.js`, `src/controllers/tag.controller.js`, `src/routes/category.routes.js`, and `src/routes/tag.routes.js`.
+  - **Article Publishing Engine, Full-Text Search & Reactions (Days 29–31, 34)**:
+    - Added `src/models/article.model.js` with weighted text index (`title: 10`, `excerpt: 5`, `content: 1`), compound indexes, reading time & excerpt auto-generation, status lifecycle (`draft`, `published`, `archived`, `flagged`), and `toggleReaction()` for likes & bookmarks.
+    - Added `src/validations/article.validation.js`, `src/controllers/article.controller.js`, and `src/routes/article.routes.js` covering CRUD, publishing/archiving workflows, `/articles/search`, `/articles/bookmarks/me`, `/like`, and `/bookmark`.
+  - **Nested Comments & Threading (Days 32–33)**:
+    - Added `src/models/comment.model.js` with `MAX_COMMENT_DEPTH = 5`, O(n) `buildCommentTree()` recursive thread builder, soft-delete masking, and comment likes.
+    - Added `src/validations/comment.validation.js`, `src/controllers/comment.controller.js`, and `src/routes/comment.routes.js`.
+  - **Sliding-Window Rate Limiter & Moderation Enforcement (Day 35)**:
+    - Added `src/middleware/rateLimiter.js` (`createRateLimiter`, `apiRateLimiter`, `authRateLimiter`, `commentRateLimiter`) with `X-RateLimit-*` and `Retry-After` headers.
+    - Added `src/controllers/moderation.controller.js` and `src/routes/moderation.routes.js` for article/comment flagging, moderator review queue, resolution actions, and admin account status updates.
+  - **Automated Test Suites & Documentation (Day 36)**:
+    - Added `test/slugify.test.js`, `test/rateLimiter.test.js`, `test/taxonomy.api.test.js`, `test/article.api.test.js`, and `test/comment.moderation.api.test.js`.
+    - Project 03 test suite expanded to **134 passing tests across 38 suites** (0 failures); all 3 completed projects pass **453 tests** across **107 suites**.
+    - Updated root `README.md`, `projects/03-blog-community-platform/README.md`, and `ROADMAP.md` marking Project 03 `Completed`.
+
 ## [Day 26] - 2026-10-22
 
 ### Added

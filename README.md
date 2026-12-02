@@ -19,16 +19,16 @@ A structured, production-focused monorepo housing multiple practical backend pro
 
 ## 📂 Projects Catalog
 
-| # | Project | Description | Tech Stack | Status |
-|---|---|---|---|---|
-| **01** | [Job Application Tracker API](projects/01-job-application-tracker) | Full-featured career tracking API with user auth, status workflow, and search/filter. | Node.js, Express, MongoDB, JWT | 🟡 *In Development* |
-| **02** | Expense & Budget Tracker API | Financial tracking API with analytics, category budgeting, and monthly aggregations. | Express, MongoDB Aggregation | ⚪ *Planned* |
-| **03** | Blog & Community API | Publishing engine with nested discussions, RBAC, slugs, and full-text search. | Express, MongoDB, RBAC | ⚪ *Planned* |
-| **04** | Product Inventory API | E-commerce inventory, SKU tracking, ACID transactions, and stock alerts. | Express, Mongoose Transactions | ⚪ *Planned* |
-| **05** | URL Shortener & Analytics API | High-throughput URL shortening service with analytics, TTL, and rate limiting. | Express, In-memory Cache | ⚪ *Planned* |
-| **06** | Event Management & Booking API | Atomic seat reservation, ticket tiers, and QR code verification. | Express, Concurrency handling | ⚪ *Planned* |
-| **07** | Asset Management API | IT asset life-cycle management, employee assignment, and depreciation tracking. | Express, MongoDB | ⚪ *Planned* |
-| **08** | Recruiter Email Automation API | Candidate pipeline automation, templated notifications, and webhook handlers. | Express, Background Tasks | ⚪ *Planned* |
+| # | Project | Description | Tech Stack | Status | Tests |
+|---|---|---|---|---|---|
+| **01** | [Job Application Tracker API](projects/01-job-application-tracker) | Full-featured career tracking API with user auth, status workflow, search/filter, and multi-facet analytics. | Node.js, Express, MongoDB, JWT | ✅ *Completed* | 213 passing |
+| **02** | [Expense & Budget Tracker API](projects/02-expense-budget-tracker) | Financial tracking API with category budgeting, alerts, recurring subscriptions, CSV/JSON exports, and monthly aggregations. | Express, MongoDB Aggregation | ✅ *Completed* | 106 passing |
+| **03** | [Blog & Community Platform API](projects/03-blog-community-platform) | Publishing engine with RBAC, SEO slugs, full-text search, nested comment threads, reactions, moderation, and sliding-window rate limiting. | Express, MongoDB, RBAC | ✅ *Completed* | 134 passing |
+| **04** | Product Inventory & Order API | E-commerce inventory, SKU tracking, ACID transactions, order state machine, and stock alerts. | Express, Mongoose Transactions | 🟡 *Next Up* | — |
+| **05** | URL Shortener & Analytics API | High-throughput URL shortening service with Base62 encoding, click analytics, TTL, and rate limiting. | Express, In-memory Cache | ⚪ *Planned* | — |
+| **06** | Event Management & Booking API | Atomic seat reservation, ticket tiers, and QR code verification. | Express, Concurrency handling | ⚪ *Planned* | — |
+| **07** | Asset Management API | IT asset life-cycle management, employee assignment, and depreciation tracking. | Express, MongoDB | ⚪ *Planned* | — |
+| **08** | Recruiter Email & Pipeline API | Candidate pipeline automation, templated notifications, and webhook handlers. | Express, Background Tasks | ⚪ *Planned* | — |
 
 ---
 
@@ -56,8 +56,16 @@ Navigate to any individual project directory or use root scripts:
 git clone https://github.com/vishalkumar2501/One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT.git
 cd One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT
 
-# Run Project 01 (Job Application Tracker)
-cd projects/01-job-application-tracker
+# Run all automated tests across completed projects (453 tests total)
+npm test
+
+# Run individual projects in development mode
+npm run dev:project-01   # Job Application Tracker (Port 5000)
+npm run dev:project-02   # Expense & Budget Tracker (Port 5001)
+npm run dev:project-03   # Blog & Community Platform (Port 5002)
+
+# Or run directly inside a project folder
+cd projects/03-blog-community-platform
 npm install
 cp .env.example .env
 npm run dev
