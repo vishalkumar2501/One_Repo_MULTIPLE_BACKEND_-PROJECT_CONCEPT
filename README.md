@@ -24,7 +24,7 @@ A structured, production-focused monorepo housing multiple practical backend pro
 | **01** | [Job Application Tracker API](projects/01-job-application-tracker) | Full-featured career tracking API with user auth, status workflow, search/filter, and multi-facet analytics. | Node.js, Express, MongoDB, JWT | ✅ *Completed* | 213 passing |
 | **02** | [Expense & Budget Tracker API](projects/02-expense-budget-tracker) | Financial tracking API with category budgeting, alerts, recurring subscriptions, CSV/JSON exports, and monthly aggregations. | Express, MongoDB Aggregation | ✅ *Completed* | 106 passing |
 | **03** | [Blog & Community Platform API](projects/03-blog-community-platform) | Publishing engine with RBAC, SEO slugs, full-text search, nested comment threads, reactions, moderation, and sliding-window rate limiting. | Express, MongoDB, RBAC | ✅ *Completed* | 134 passing |
-| **04** | Product Inventory & Order API | E-commerce inventory, SKU tracking, ACID transactions, order state machine, and stock alerts. | Express, Mongoose Transactions | 🟡 *Next Up* | — |
+| **04** | [Product Inventory & Order API](projects/04-product-inventory-orders) | E-commerce inventory, SKU tracking, ACID transactions, order state machine, and low-stock alerts. | Express, Mongoose Transactions | 🟡 *In Development (Days 37–40)* | 12 passing |
 | **05** | URL Shortener & Analytics API | High-throughput URL shortening service with Base62 encoding, click analytics, TTL, and rate limiting. | Express, In-memory Cache | ⚪ *Planned* | — |
 | **06** | Event Management & Booking API | Atomic seat reservation, ticket tiers, and QR code verification. | Express, Concurrency handling | ⚪ *Planned* | — |
 | **07** | Asset Management API | IT asset life-cycle management, employee assignment, and depreciation tracking. | Express, MongoDB | ⚪ *Planned* | — |
@@ -56,13 +56,14 @@ Navigate to any individual project directory or use root scripts:
 git clone https://github.com/vishalkumar2501/One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT.git
 cd One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT
 
-# Run all automated tests across completed projects (453 tests total)
+# Run all automated tests across active projects (465 tests total)
 npm test
 
 # Run individual projects in development mode
 npm run dev:project-01   # Job Application Tracker (Port 5000)
 npm run dev:project-02   # Expense & Budget Tracker (Port 5001)
 npm run dev:project-03   # Blog & Community Platform (Port 5002)
+npm run dev:project-04   # Product Inventory & Order API (Port 5003)
 
 # Or run directly inside a project folder
 cd projects/03-blog-community-platform

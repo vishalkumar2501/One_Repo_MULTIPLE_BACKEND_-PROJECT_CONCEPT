@@ -4,6 +4,21 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 37–40] - 2026-12-02
+
+### Added
+- **Project 04 (Product Inventory & Order API) - Initialized & Inventory Layer Built (Days 37–40)**:
+  - **Workspace & Core Server (`projects/04-product-inventory-orders`)**:
+    - Initialized isolated project workspace (`package.json`, `.env.example`, `.gitignore`), Express app, health endpoint (`/api/v1/health`), graceful shutdown, and MongoDB connection manager with `withTransaction()` ACID session helper.
+    - Integrated `start:project-04`, `dev:project-04`, and `test:project-04` into root `package.json`.
+  - **Authentication & RBAC (`src/models/user.model.js`, `src/middleware/auth.js`, `src/controllers/auth.controller.js`)**:
+    - Four-tier RBAC (`customer`, `warehouse_staff`, `manager`, `admin`) with JWT auth and bcrypt password hashing.
+  - **Product & SKU Inventory Engine (`src/models/product.model.js`, `src/controllers/product.controller.js`, `src/routes/product.routes.js`)**:
+    - SKU normalization, `availableQuantity` & `stockStatus` (`in_stock`, `low_stock`, `out_of_stock`) virtuals, `reserveStock()` / `releaseStock()` / `adjustStock()` invariant methods, CRUD APIs, `PATCH /api/v1/products/:id/stock`, and `GET /api/v1/products/alerts/low-stock`.
+  - **Tests & Docs**:
+    - Added `test/app.test.js`, `test/auth.api.test.js`, and `test/product.api.test.js` (12 passing tests across 5 suites).
+    - Updated `README.md`, `ROADMAP.md`, and `projects/04-product-inventory-orders/README.md`.
+
 ## [Days 27–36] - 2026-12-02
 
 ### Added & Fixed
