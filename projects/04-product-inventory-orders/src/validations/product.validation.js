@@ -60,10 +60,39 @@ const queryProductsSchema = Joi.object({
   limit: Joi.number().integer().min(1).max(100).default(20)
 });
 
+const batchRestockSchema = Joi.object({
+  items: Joi.array()
+    .items(
+      Joi.object({
+        productId: Joi.string().pattern(OBJECT_ID_REGEX).optional(),
+        sku: Joi.string().trim().uppercase().optional(),
+        quantity: Joi.number().integer().min(1).max(100000).required(),
+        reason: Joi.string().trim().max(200).optional()
+      }).or('productId', 'sku')
+    )
+    .min(1)
+    .max(100)
+    .required(),
+  reason: Joi.string().trim().max(200).optional()
+});
+
+const queryMovementsSchema = Joi.object({
+  productId: Joi.string().pattern(OBJECT_ID_REGEX).optional(),
+  sku: Joi.string().trim().uppercase().optional(),
+  type: Joi.string()
+    .valid('initial', 'restock', 'adjustment', 'reservation', 'release', 'fulfillment', 'refund_return')
+    .optional(),
+  referenceOrder: Joi.string().pattern(OBJECT_ID_REGEX).optional(),
+  page: Joi.number().integer().min(1).default(1),
+  limit: Joi.number().integer().min(1).max(100).default(20)
+});
+
 module.exports = {
   productIdParamSchema,
   createProductSchema,
   updateProductSchema,
   adjustStockSchema,
-  queryProductsSchema
+  queryProductsSchema,
+  batchRestockSchema,
+  queryMovementsSchema
 };

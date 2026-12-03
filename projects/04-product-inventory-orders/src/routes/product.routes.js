@@ -7,7 +7,9 @@ const {
   createProduct,
   updateProduct,
   adjustProductStock,
-  deleteProduct
+  deleteProduct,
+  batchRestockProducts,
+  getStockMovements
 } = require('../controllers/product.controller');
 const { authenticate, authorize, requireMinRole } = require('../middleware/auth');
 const validate = require('../middleware/validate');
@@ -16,11 +18,27 @@ const {
   createProductSchema,
   updateProductSchema,
   adjustStockSchema,
-  queryProductsSchema
+  queryProductsSchema,
+  batchRestockSchema,
+  queryMovementsSchema
 } = require('../validations/product.validation');
 
-// Dedicated alerts route precedes :idOrSku
+// Dedicated static routes precede :idOrSku
 router.get('/alerts/low-stock', authenticate, requireMinRole('warehouse_staff'), getLowStockAlerts);
+router.get(
+  '/movements/audit',
+  authenticate,
+  requireMinRole('warehouse_staff'),
+  validate({ query: queryMovementsSchema }),
+  getStockMovements
+);
+router.post(
+  '/restock/batch',
+  authenticate,
+  requireMinRole('manager'),
+  validate({ body: batchRestockSchema }),
+  batchRestockProducts
+);
 
 // Public catalog reads
 router.get('/', validate({ query: queryProductsSchema }), getProducts);

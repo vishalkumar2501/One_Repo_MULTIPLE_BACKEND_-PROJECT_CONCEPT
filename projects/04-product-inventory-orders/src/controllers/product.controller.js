@@ -1,4 +1,6 @@
+const db = require('../config/db');
 const Product = require('../models/product.model');
+const StockMovement = require('../models/stockMovement.model');
 const ApiResponse = require('../utils/apiResponse');
 const ApiError = require('../utils/apiError');
 const asyncHandler = require('../utils/asyncHandler');
@@ -111,6 +113,21 @@ const createProduct = asyncHandler(async (req, res) => {
     createdBy: req.user._id
   });
 
+  if (product.stockQuantity > 0) {
+    await StockMovement.recordMovement({
+      product: product._id,
+      sku: product.sku,
+      type: 'initial',
+      quantityDelta: product.stockQuantity,
+      previousStock: 0,
+      newStock: product.stockQuantity,
+      previousReserved: 0,
+      newReserved: 0,
+      reason: 'Initial inventory creation',
+      performedBy: req.user._id
+    });
+  }
+
   ApiResponse.created(res, { product }, 'Product created successfully');
 });
 
@@ -155,6 +172,7 @@ const adjustProductStock = asyncHandler(async (req, res) => {
     throw ApiError.notFound('Product not found');
   }
 
+  const previousStock = product.stockQuantity;
   try {
     product.adjustStock(req.body.delta);
   } catch (err) {
@@ -162,6 +180,19 @@ const adjustProductStock = asyncHandler(async (req, res) => {
   }
 
   await product.save();
+
+  await StockMovement.recordMovement({
+    product: product._id,
+    sku: product.sku,
+    type: req.body.delta > 0 ? 'restock' : 'adjustment',
+    quantityDelta: req.body.delta,
+    previousStock,
+    newStock: product.stockQuantity,
+    previousReserved: product.reservedQuantity || 0,
+    newReserved: product.reservedQuantity || 0,
+    reason: req.body.reason || 'Manual stock adjustment',
+    performedBy: req.user._id
+  });
 
   ApiResponse.ok(
     res,
@@ -193,6 +224,105 @@ const deleteProduct = asyncHandler(async (req, res) => {
   ApiResponse.ok(res, { id: product._id }, 'Product deleted successfully');
 });
 
+/**
+ * POST /api/v1/products/restock/batch
+ * Atomically restocks multiple SKUs inside a single ACID transaction
+ * and writes `restock` audit trail entries.
+ */
+const batchRestockProducts = asyncHandler(async (req, res) => {
+  const { items, reason: batchReason = 'Batch purchase order restock' } = req.body;
+
+  const updatedProducts = await db.withTransaction(async (session) => {
+    const results = [];
+
+    for (const entry of items) {
+      const identifier = entry.productId || entry.sku;
+      const query = Product.findByIdOrSku(identifier);
+      const product =
+        query && typeof query.session === 'function' && session ? await query.session(session) : await query;
+
+      if (!product) {
+        throw ApiError.notFound(`Product not found for "${identifier}"`);
+      }
+
+      const previousStock = product.stockQuantity;
+      product.adjustStock(entry.quantity);
+      await product.save(session ? { session } : undefined);
+
+      await StockMovement.recordMovement(
+        {
+          product: product._id,
+          sku: product.sku,
+          type: 'restock',
+          quantityDelta: entry.quantity,
+          previousStock,
+          newStock: product.stockQuantity,
+          previousReserved: product.reservedQuantity || 0,
+          newReserved: product.reservedQuantity || 0,
+          reason: entry.reason || batchReason,
+          performedBy: req.user._id
+        },
+        session
+      );
+
+      results.push({
+        productId: product._id,
+        sku: product.sku,
+        previousStock,
+        newStock: product.stockQuantity,
+        stockStatus: product.stockStatus
+      });
+    }
+
+    return results;
+  });
+
+  ApiResponse.ok(
+    res,
+    { restockedCount: updatedProducts.length, items: updatedProducts },
+    'Batch restock completed successfully'
+  );
+});
+
+/**
+ * GET /api/v1/products/movements/audit
+ * Lists inventory audit trail movements with filtering and pagination.
+ */
+const getStockMovements = asyncHandler(async (req, res) => {
+  const { productId, sku, type, referenceOrder, page = 1, limit = 20 } = req.query;
+
+  const filter = {};
+  if (productId) filter.product = productId;
+  if (sku) filter.sku = sku.toUpperCase().trim();
+  if (type) filter.type = type;
+  if (referenceOrder) filter.referenceOrder = referenceOrder;
+
+  const skip = (page - 1) * limit;
+  const [movements, total] = await Promise.all([
+    StockMovement.find(filter)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .populate('product', 'name sku')
+      .populate('performedBy', 'name email role'),
+    StockMovement.countDocuments(filter)
+  ]);
+
+  ApiResponse.ok(
+    res,
+    {
+      movements,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit) || 1
+      }
+    },
+    'Stock movement audit log retrieved successfully'
+  );
+});
+
 module.exports = {
   getProducts,
   getLowStockAlerts,
@@ -200,5 +330,7 @@ module.exports = {
   createProduct,
   updateProduct,
   adjustProductStock,
-  deleteProduct
+  deleteProduct,
+  batchRestockProducts,
+  getStockMovements
 };

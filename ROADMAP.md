@@ -11,7 +11,7 @@ A multi-project repository demonstrating backend architectures, clean code princ
 | **01** | **Job Application Tracker API** | CRUD, Express, MongoDB, Mongoose, JWT, Auth Middleware, Joi Validation, Pagination, Filtering, Search | Days 1–12 | `Completed` |
 | **02** | **Expense & Budget Tracker API** | Aggregation Pipelines, Category Analytics, Date-range Filtering, Monthly Limits, Export Concepts | Days 13–24 | `Completed` |
 | **03** | **Blog & Community Platform API** | Role-Based Access Control (RBAC), Nested Comments, Slugs, Full-Text Search, Rate Limiting | Days 25–36 | `Completed` |
-| **04** | **Product Inventory & Order API** | Inventory Management, SKU Tracking, Mongoose Transactions (ACID), Order State Machine, Low-stock alerts | Days 37–48 | `In Progress` |
+| **04** | **Product Inventory & Order API** | Inventory Management, SKU Tracking, Mongoose Transactions (ACID), Order State Machine, Low-stock alerts | Days 37–48 | `Completed` |
 | **05** | **URL Shortener & Analytics API** | Base62 encoding, Click stream tracking, Referrer/Device metrics, In-memory/Redis caching, TTL links | Days 49–58 | `Planned` |
 | **06** | **Event Management & Booking API** | Ticket tiers, Atomic reservation, Concurrency management, QR Ticket Generation, Email dispatch | Days 59–70 | `Planned` |
 | **07** | **Asset Management API** | Equipment & License tracking, Employee assignment, Depreciation computation, Audit logging | Days 71–80 | `Planned` |
@@ -69,19 +69,19 @@ A multi-project repository demonstrating backend architectures, clean code princ
 
 ---
 
-### Project 4: Product Inventory & Order API (Days 37–48) - `In Progress`
+### Project 4: Product Inventory & Order API (Days 37–48) - `Completed`
 - [x] **Day 37**: Project workspace initialization, config, Express server, health check, MongoDB connection & `withTransaction()` ACID session helper
 - [x] **Day 38**: User model, JWT auth & RBAC middleware (`customer`, `warehouse_staff`, `manager`, `admin`)
 - [x] **Day 39**: Product & SKU model with `availableQuantity`/`stockStatus` virtuals, stock reservation methods & indexes
 - [x] **Day 40**: Product CRUD APIs, atomic stock adjustment endpoint & low-stock alerts endpoint
-- [ ] **Day 41**: Order & OrderItem schemas with immutable price/SKU snapshots
-- [ ] **Day 42**: Order creation workflow with Mongoose ACID transactions & atomic stock reservation
-- [ ] **Day 43**: Order State Machine (`pending`, `confirmed`, `processing`, `shipped`, `delivered`, `cancelled`) & transition guards
-- [ ] **Day 44**: Order cancellation & refund rollback releasing reserved stock inside ACID transaction
-- [ ] **Day 45**: Inventory Audit Log / Stock Movement history tracking
-- [ ] **Day 46**: Restock & purchase order batch updates
-- [ ] **Day 47**: Sales & inventory valuation aggregation analytics
-- [ ] **Day 48**: Comprehensive ACID transaction tests & complete documentation
+- [x] **Day 41**: Order & OrderItem schemas with immutable price/SKU snapshots
+- [x] **Day 42**: Order creation workflow with Mongoose ACID transactions & atomic stock reservation
+- [x] **Day 43**: Order State Machine (`pending`, `confirmed`, `processing`, `shipped`, `delivered`, `cancelled`, `refunded`) & transition guards
+- [x] **Day 44**: Order cancellation & refund rollback releasing reserved stock inside ACID transaction
+- [x] **Day 45**: Inventory Audit Log / Stock Movement history tracking
+- [x] **Day 46**: Restock & purchase order batch updates
+- [x] **Day 47**: Sales & inventory valuation aggregation analytics
+- [x] **Day 48**: Comprehensive ACID transaction tests & complete documentation
 
 ---
 

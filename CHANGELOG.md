@@ -4,6 +4,25 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 41–48] - 2026-12-03
+
+### Added
+- **Project 04 (Product Inventory & Order API) - Completed (Days 41–48)**:
+  - **Order Model & Finite State Machine (`src/models/order.model.js`, `src/validations/order.validation.js`)**:
+    - Immutable line-item snapshots (`sku`, `name`, `unitPrice`, `subtotal`), auto-generated `orderNumber`, `statusHistory` audit log, and strict `ORDER_TRANSITIONS` (`pending` → `confirmed` → `processing` → `shipped` → `delivered` → `refunded` / `cancelled`).
+  - **ACID Order Workflows (`src/controllers/order.controller.js`, `src/routes/order.routes.js`)**:
+    - `POST /api/v1/orders`: atomic stock reservation across SKUs inside `db.withTransaction()`.
+    - `PATCH /api/v1/orders/:id/status`: state machine transitions with physical stock fulfillment deduction on `shipped`.
+    - `POST /api/v1/orders/:id/cancel`: ACID cancellation/refund rollback releasing reserved stock or restoring delivered inventory.
+  - **Inventory Audit Trail & Batch Restock (`src/models/stockMovement.model.js`, `src/controllers/product.controller.js`)**:
+    - Recorded `StockMovement` logs across product creation, manual stock adjustments, reservations, releases, fulfillments, refunds, and `POST /api/v1/products/restock/batch`.
+    - Added `GET /api/v1/products/movements/audit` query endpoint.
+  - **Valuation & Sales Analytics (`src/controllers/analytics.controller.js`, `src/routes/analytics.routes.js`)**:
+    - Added `GET /api/v1/analytics/inventory` (`$facet` retail/cost valuation & low-stock metrics) and `GET /api/v1/analytics/orders` (revenue, status breakdown, top-selling SKUs).
+  - **Tests & Docs (`test/order.api.test.js`, `test/inventory.audit.analytics.test.js`)**:
+    - Project 04 expanded to **22 passing tests across 9 suites**; all 4 completed projects pass **475 tests across 116 suites**.
+    - Updated `README.md`, `ROADMAP.md`, and `projects/04-product-inventory-orders/README.md` marking Project 04 `Completed`.
+
 ## [Days 37–40] - 2026-12-02
 
 ### Added
