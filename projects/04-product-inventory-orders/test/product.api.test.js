@@ -4,7 +4,6 @@ const http = require('node:http');
 const app = require('../src/app');
 const User = require('../src/models/user.model');
 const Product = require('../src/models/product.model');
-const StockMovement = require('../src/models/stockMovement.model');
 const { generateToken } = require('../src/utils/token');
 
 describe('Project 04 - Product, SKU Inventory & Low-Stock Alert Tests', () => {
@@ -67,11 +66,9 @@ describe('Project 04 - Product, SKU Inventory & Low-Stock Alert Tests', () => {
       ProductFindByIdOrSku: Product.findByIdOrSku,
       ProductFindLowStock: Product.findLowStockProducts,
       ProductCreate: Product.create,
-      ProductDeleteOne: Product.deleteOne,
-      StockMovementRecord: StockMovement.recordMovement
+      ProductDeleteOne: Product.deleteOne
     };
 
-    StockMovement.recordMovement = async () => null;
     User.findById = async (id) => {
       if (id === customerUser._id.toString()) return customerUser;
       if (id === staffUser._id.toString()) return staffUser;
@@ -90,7 +87,6 @@ describe('Project 04 - Product, SKU Inventory & Low-Stock Alert Tests', () => {
     Product.findLowStockProducts = originals.ProductFindLowStock;
     Product.create = originals.ProductCreate;
     Product.deleteOne = originals.ProductDeleteOne;
-    StockMovement.recordMovement = originals.StockMovementRecord;
   });
 
   describe('Product Model Validation & Stock Logic', () => {
