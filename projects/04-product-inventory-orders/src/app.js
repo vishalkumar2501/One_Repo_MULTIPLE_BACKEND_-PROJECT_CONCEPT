@@ -3,6 +3,7 @@ const config = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
 const productRoutes = require('./routes/product.routes');
+const orderRoutes = require('./routes/order.routes');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -41,7 +42,8 @@ app.get('/', (_req, res) => {
         products: '/api/v1/products',
         lowStockAlerts: '/api/v1/products/alerts/low-stock',
         stockMovements: '/api/v1/products/movements/audit',
-        batchRestock: '/api/v1/products/restock/batch'
+        batchRestock: '/api/v1/products/restock/batch',
+        orders: '/api/v1/orders'
       }
     },
     'Welcome to Product Inventory & Order API'
@@ -52,6 +54,7 @@ app.use('/health', healthRoutes);
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/orders', orderRoutes);
 app.use('/api/v1/products', productRoutes);
 
 app.use(notFoundHandler);
