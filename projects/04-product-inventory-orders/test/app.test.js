@@ -1,9 +1,11 @@
 const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert');
 const http = require('node:http');
+const mongoose = require('mongoose');
 const app = require('../src/app');
+const db = require('../src/config/db');
 
-describe('Project 04 - Express Application & Health API Tests', () => {
+describe('Project 04 - Express Application, Health & DB Transaction Tests', () => {
   let server;
   let baseUrl;
 
@@ -47,5 +49,32 @@ describe('Project 04 - Express Application & Health API Tests', () => {
 
     assert.strictEqual(res.status, 404);
     assert.strictEqual(body.success, false);
+  });
+
+  test('withTransaction() should commit on success and abort on error', async () => {
+    const events = [];
+    const origStartSession = mongoose.startSession;
+    mongoose.startSession = async () => ({
+      startTransaction: () => events.push('start'),
+      commitTransaction: async () => events.push('commit'),
+      abortTransaction: async () => events.push('abort'),
+      endSession: async () => events.push('end')
+    });
+
+    const result = await db.withTransaction(async () => 'committed-ok');
+    assert.strictEqual(result, 'committed-ok');
+    assert.deepStrictEqual(events, ['start', 'commit', 'end']);
+
+    events.length = 0;
+    await assert.rejects(
+      () =>
+        db.withTransaction(async () => {
+          throw new Error('simulated failure');
+        }),
+      /simulated failure/
+    );
+    assert.deepStrictEqual(events, ['start', 'abort', 'end']);
+
+    mongoose.startSession = origStartSession;
   });
 });

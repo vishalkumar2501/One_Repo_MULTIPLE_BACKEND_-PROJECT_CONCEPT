@@ -1,17 +1,20 @@
 const mongoose = require('mongoose');
 const config = require('./env');
 
-const readyStateMap = {
+const readyStateMap = Object.freeze({
   0: 'disconnected',
   1: 'connected',
   2: 'connecting',
   3: 'disconnecting',
   99: 'uninitialized'
-};
+});
 
 let isEventListenersRegistered = false;
 let isIntentionallyClosed = false;
 
+/**
+ * Registers idempotent Mongoose connection lifecycle event listeners.
+ */
 function registerConnectionEventListeners() {
   if (isEventListenersRegistered) return;
 
@@ -35,7 +38,11 @@ function registerConnectionEventListeners() {
 }
 
 /**
- * Establishes MongoDB connection with exponential backoff retries.
+ * Connects to MongoDB with configurable exponential backoff retry logic.
+ *
+ * @param {string} [uri]
+ * @param {Object} [options]
+ * @returns {Promise<mongoose.Connection>}
  */
 async function connectDB(uri = config.mongoUri, options = {}) {
   const maxRetries = options.maxRetries !== undefined ? options.maxRetries : 5;
@@ -69,11 +76,17 @@ async function connectDB(uri = config.mongoUri, options = {}) {
   }
 }
 
+/**
+ * Gracefully disconnects from MongoDB.
+ */
 async function disconnectDB() {
   isIntentionallyClosed = true;
   await mongoose.disconnect();
 }
 
+/**
+ * Returns structured connection diagnostics.
+ */
 function getConnectionState() {
   const readyState = mongoose.connection.readyState;
   return {
@@ -85,10 +98,10 @@ function getConnectionState() {
 }
 
 /**
- * Executes an operation inside a Mongoose ACID transaction session.
- * Automatically commits on success and aborts on failure.
+ * Executes `work(session)` inside a Mongoose ACID transaction.
+ * Automatically commits on success and aborts on any thrown error.
  *
- * @param {Function} work - Async callback receiving `session`
+ * @param {Function} work - Async callback receiving `mongoose.ClientSession`
  * @returns {Promise<any>}
  */
 async function withTransaction(work) {

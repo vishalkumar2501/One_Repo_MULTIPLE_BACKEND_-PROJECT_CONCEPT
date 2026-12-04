@@ -2,7 +2,6 @@ const express = require('express');
 const config = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
-const productRoutes = require('./routes/product.routes');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -30,15 +29,14 @@ app.get('/', (_req, res) => {
         'Inventory Management & SKU Tracking',
         'Mongoose ACID Transactions',
         'Order State Machine',
-        'Low-Stock Alerts'
+        'Low-Stock Alerts',
+        'Inventory Audit Trail & Valuation Analytics'
       ],
       endpoints: {
         health: '/api/v1/health',
         authRegister: '/api/v1/auth/register',
         authLogin: '/api/v1/auth/login',
-        authMe: '/api/v1/auth/me',
-        products: '/api/v1/products',
-        lowStockAlerts: '/api/v1/products/alerts/low-stock'
+        authMe: '/api/v1/auth/me'
       }
     },
     'Welcome to Product Inventory & Order API'
@@ -48,7 +46,6 @@ app.get('/', (_req, res) => {
 app.use('/health', healthRoutes);
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', authRoutes);
-app.use('/api/v1/products', productRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

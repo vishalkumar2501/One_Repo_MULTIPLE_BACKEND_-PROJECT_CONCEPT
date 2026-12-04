@@ -1,3 +1,6 @@
+/**
+ * Standardized REST API response envelope.
+ */
 class ApiResponse {
   constructor(statusCode, data = null, message = 'Success') {
     this.success = statusCode >= 200 && statusCode < 300;

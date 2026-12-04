@@ -4,7 +4,7 @@ const dotenv = require('dotenv');
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 /**
- * Validates and exposes immutable environment configuration for Project 04.
+ * Immutable environment configuration for Project 04 (Product Inventory & Order API).
  */
 const config = {
   env: process.env.NODE_ENV || 'development',

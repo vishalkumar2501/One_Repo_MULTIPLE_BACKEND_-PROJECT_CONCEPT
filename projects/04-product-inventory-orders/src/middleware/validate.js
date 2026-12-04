@@ -1,6 +1,9 @@
 const Joi = require('joi');
 const ApiError = require('../utils/apiError');
 
+/**
+ * Joi request validation middleware for `body`, `query`, and `params`.
+ */
 const validate = (schema) => {
   return (req, _res, next) => {
     const targets = {};

@@ -1,3 +1,6 @@
+/**
+ * Operational error class for standardized HTTP error responses.
+ */
 class ApiError extends Error {
   constructor(statusCode, message, details = null, isOperational = true) {
     super(message);
