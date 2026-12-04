@@ -4,6 +4,22 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 37–48 (Clean Service-Layered Rebuild)] - 2026-12-04
+
+### Added & Refactored
+- **Project 04 (Product Inventory & Order API) - Completed (Days 37–48)**:
+  - **Clean Service Layer (`src/services/inventory.service.js`, `src/services/order.service.js`)**:
+    - Separated business and Mongoose ACID transaction orchestration from thin HTTP controllers (`withTransaction()` session wrapper, parameterized `STATUS_INVENTORY_HANDLERS`, shared `resolveProduct`/`logMovement` helpers).
+  - **Product, SKU, Audit Trail & Batch Restock (`src/models/product.model.js`, `src/models/stockMovement.model.js`)**:
+    - SKU normalization, `availableQuantity` & `stockStatus` virtuals, stock invariants (`reserveStock`, `releaseStock`, `fulfillReservedStock`, `adjustStock`), `POST /api/v1/products/restock/batch`, and `GET /api/v1/products/movements/audit`.
+  - **Order State Machine & ACID Workflows (`src/models/order.model.js`, `src/controllers/order.controller.js`)**:
+    - Immutable line-item snapshots, `ORDER_TRANSITIONS` (`pending` → `confirmed` → `processing` → `shipped` → `delivered` → `refunded` / `cancelled`), atomic reservation on `POST /api/v1/orders`, fulfillment deduction on `shipped`, and ACID release/refund rollback on `POST /api/v1/orders/:id/cancel`.
+  - **Valuation & Sales Analytics (`src/controllers/analytics.controller.js`, `src/routes/analytics.routes.js`)**:
+    - Added `GET /api/v1/analytics/inventory` and `GET /api/v1/analytics/orders`.
+  - **Tests & Documentation**:
+    - Rebuilt test suites (`test/app.test.js`, `test/auth.api.test.js`, `test/product.api.test.js`, `test/order.api.test.js`, `test/analytics.api.test.js`) with **23 passing tests across 9 suites**; all 4 completed projects pass **476 tests** with 0 failures.
+    - Synced `README.md`, `ROADMAP.md`, and `projects/04-product-inventory-orders/README.md`.
+
 ## [Days 37–40] - 2026-12-02
 
 ### Added

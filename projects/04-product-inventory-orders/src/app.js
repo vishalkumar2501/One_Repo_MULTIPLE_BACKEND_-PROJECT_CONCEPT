@@ -4,6 +4,7 @@ const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
 const productRoutes = require('./routes/product.routes');
 const orderRoutes = require('./routes/order.routes');
+const analyticsRoutes = require('./routes/analytics.routes');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -26,7 +27,7 @@ app.get('/', (_req, res) => {
     {
       project: '04-product-inventory-orders',
       version: '1.0.0',
-      status: 'In Development',
+      status: 'Online',
       concepts: [
         'Inventory Management & SKU Tracking',
         'Mongoose ACID Transactions',
@@ -43,7 +44,9 @@ app.get('/', (_req, res) => {
         lowStockAlerts: '/api/v1/products/alerts/low-stock',
         stockMovements: '/api/v1/products/movements/audit',
         batchRestock: '/api/v1/products/restock/batch',
-        orders: '/api/v1/orders'
+        orders: '/api/v1/orders',
+        inventoryAnalytics: '/api/v1/analytics/inventory',
+        orderAnalytics: '/api/v1/analytics/orders'
       }
     },
     'Welcome to Product Inventory & Order API'
@@ -55,7 +58,7 @@ app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/products', productRoutes);
 app.use('/api/v1/orders', orderRoutes);
-app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/analytics', analyticsRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
