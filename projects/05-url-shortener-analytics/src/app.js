@@ -1,0 +1,56 @@
+const express = require('express');
+const config = require('./config/env');
+const healthRoutes = require('./routes/health.routes');
+const authRoutes = require('./routes/auth.routes');
+const { apiRateLimiter } = require('./middleware/rateLimiter');
+const notFoundHandler = require('./middleware/notFound');
+const errorHandler = require('./middleware/errorHandler');
+const ApiResponse = require('./utils/apiResponse');
+
+const app = express();
+
+app.use(express.json({ limit: '20kb' }));
+app.use(express.urlencoded({ extended: true, limit: '20kb' }));
+
+if (config.isDevelopment && config.env !== 'test') {
+  app.use((req, _res, next) => {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
+    next();
+  });
+}
+
+app.get('/', (_req, res) => {
+  ApiResponse.success(
+    res,
+    {
+      project: '05-url-shortener-analytics',
+      version: '1.0.0',
+      status: 'In Development',
+      concepts: [
+        'Base62 Short Code Generation',
+        'In-Memory LRU + TTL Caching',
+        'TTL Expiring & Click-Capped Links',
+        'Click Stream Tracking & Referrer/Device Metrics',
+        'Sliding-Window Rate Limiting'
+      ],
+      endpoints: {
+        health: '/api/v1/health',
+        authRegister: '/api/v1/auth/register',
+        authLogin: '/api/v1/auth/login',
+        authMe: '/api/v1/auth/me'
+      }
+    },
+    'Welcome to URL Shortener & Analytics API'
+  );
+});
+
+app.use('/health', healthRoutes);
+app.use('/api/v1/health', healthRoutes);
+
+app.use('/api/v1', apiRateLimiter);
+app.use('/api/v1/auth', authRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+module.exports = app;
