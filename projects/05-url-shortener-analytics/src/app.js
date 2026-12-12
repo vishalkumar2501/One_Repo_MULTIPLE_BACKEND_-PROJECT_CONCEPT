@@ -3,6 +3,7 @@ const config = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
 const urlRoutes = require('./routes/url.routes');
+const analyticsRoutes = require('./routes/analytics.routes');
 const { redirectShortUrl } = require('./controllers/url.controller');
 const { apiRateLimiter } = require('./middleware/rateLimiter');
 const validate = require('./middleware/validate');
@@ -29,7 +30,7 @@ app.get('/', (_req, res) => {
     {
       project: '05-url-shortener-analytics',
       version: '1.0.0',
-      status: 'In Development',
+      status: 'Online',
       concepts: [
         'Base62 Short Code Generation',
         'In-Memory LRU + TTL Caching',
@@ -43,6 +44,8 @@ app.get('/', (_req, res) => {
         authLogin: '/api/v1/auth/login',
         authMe: '/api/v1/auth/me',
         urls: '/api/v1/urls',
+        analyticsOverview: '/api/v1/analytics/overview',
+        analyticsUrl: '/api/v1/analytics/urls/:code',
         redirect: '/:code'
       }
     },
@@ -56,6 +59,7 @@ app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1', apiRateLimiter);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/urls', urlRoutes);
+app.use('/api/v1/analytics', analyticsRoutes);
 
 // Public short-link redirect route (placed after API & health routes)
 app.get('/:code', validate({ params: codeParamSchema }), redirectShortUrl);

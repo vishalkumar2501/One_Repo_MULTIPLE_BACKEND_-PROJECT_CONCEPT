@@ -25,8 +25,8 @@ A structured, production-focused monorepo housing multiple practical backend pro
 | **02** | [Expense & Budget Tracker API](projects/02-expense-budget-tracker) | Financial tracking API with category budgeting, alerts, recurring subscriptions, CSV/JSON exports, and monthly aggregations. | Express, MongoDB Aggregation | ✅ *Completed* | 106 passing |
 | **03** | [Blog & Community Platform API](projects/03-blog-community-platform) | Publishing engine with RBAC, SEO slugs, full-text search, nested comment threads, reactions, moderation, and sliding-window rate limiting. | Express, MongoDB, RBAC | ✅ *Completed* | 134 passing |
 | **04** | [Product Inventory & Order API](projects/04-product-inventory-orders) | E-commerce inventory, SKU tracking, ACID transactions, order state machine, audit trail, and valuation analytics. | Express, Mongoose Transactions | ✅ *Completed* | 23 passing |
-| **05** | URL Shortener & Analytics API | High-throughput URL shortening service with Base62 encoding, click analytics, TTL, and rate limiting. | Express, In-memory Cache | 🟡 *Next Up* | — |
-| **06** | Event Management & Booking API | Atomic seat reservation, ticket tiers, and QR code verification. | Express, Concurrency handling | ⚪ *Planned* | — |
+| **05** | [URL Shortener & Analytics API](projects/05-url-shortener-analytics) | High-throughput URL shortening service with Base62 encoding, LRU+TTL cache, click stream analytics, and rate limiting. | Express, In-memory Cache | ✅ *Completed* | 20 passing |
+| **06** | Event Management & Booking API | Atomic seat reservation, ticket tiers, and QR code verification. | Express, Concurrency handling | 🟡 *Next Up* | — |
 | **07** | Asset Management API | IT asset life-cycle management, employee assignment, and depreciation tracking. | Express, MongoDB | ⚪ *Planned* | — |
 | **08** | Recruiter Email & Pipeline API | Candidate pipeline automation, templated notifications, and webhook handlers. | Express, Background Tasks | ⚪ *Planned* | — |
 
@@ -56,7 +56,7 @@ Navigate to any individual project directory or use root scripts:
 git clone https://github.com/vishalkumar2501/One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT.git
 cd One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT
 
-# Run all automated tests across completed projects (476 tests total)
+# Run all automated tests across completed projects (496 tests total)
 npm test
 
 # Run individual projects in development mode
@@ -64,6 +64,7 @@ npm run dev:project-01   # Job Application Tracker (Port 5000)
 npm run dev:project-02   # Expense & Budget Tracker (Port 5001)
 npm run dev:project-03   # Blog & Community Platform (Port 5002)
 npm run dev:project-04   # Product Inventory & Order API (Port 5003)
+npm run dev:project-05   # URL Shortener & Analytics API (Port 5004)
 
 # Or run directly inside a project folder
 cd projects/03-blog-community-platform

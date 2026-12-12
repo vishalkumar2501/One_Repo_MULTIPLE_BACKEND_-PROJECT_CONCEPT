@@ -4,6 +4,20 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 49–58] - 2026-12-12
+
+### Added
+- **Project 05 (URL Shortener & Analytics API) - Completed (Days 49–58)**:
+  - **Core Server, Base62 & LRU+TTL Cache (`src/utils/base62.js`, `src/utils/cache.js`, `src/utils/userAgentParser.js`)**:
+    - Base62 encode/decode & cryptographic short code generator (`generateShortCode`), custom alias validation, O(1) Map-based `InMemoryCache` with LRU eviction & TTL expiration, and `User-Agent`/referrer/IP-hash helpers.
+  - **ShortUrl, ClickEvent & Cached Redirects (`src/models/shortUrl.model.js`, `src/models/clickEvent.model.js`, `src/services/url.service.js`)**:
+    - MongoDB TTL index (`expiresAt`), optional `maxClicks` limits (`410 Gone` enforcement), cache-first `GET /:code` redirects (`X-Cache: HIT/MISS`), CRUD endpoints (`/api/v1/urls`), and sliding-window rate limiting.
+  - **Click Analytics & Cache Diagnostics (`src/services/analytics.service.js`, `src/controllers/analytics.controller.js`)**:
+    - MongoDB `$facet` click stream aggregation (`GET /api/v1/analytics/urls/:code`), user overview (`GET /api/v1/analytics/overview`), and admin cache stats (`GET /api/v1/analytics/cache`).
+  - **Tests, Root Scripts & Docs (`test/*.test.js`)**:
+    - Added 20 passing tests across 8 suites; all 5 completed projects pass **496 tests across 124 suites**.
+    - Added `start:project-05`, `dev:project-05`, `test:project-05` to root `package.json` and synced `README.md`, `ROADMAP.md`, and `projects/05-url-shortener-analytics/README.md`.
+
 ## [Days 37–48 (Clean Service-Layered Rebuild)] - 2026-12-04
 
 ### Added & Refactored

@@ -12,7 +12,7 @@ A multi-project repository demonstrating backend architectures, clean code princ
 | **02** | **Expense & Budget Tracker API** | Aggregation Pipelines, Category Analytics, Date-range Filtering, Monthly Limits, Export Concepts | Days 13–24 | `Completed` |
 | **03** | **Blog & Community Platform API** | Role-Based Access Control (RBAC), Nested Comments, Slugs, Full-Text Search, Rate Limiting | Days 25–36 | `Completed` |
 | **04** | **Product Inventory & Order API** | Inventory Management, SKU Tracking, Mongoose Transactions (ACID), Order State Machine, Low-stock alerts | Days 37–48 | `Completed` |
-| **05** | **URL Shortener & Analytics API** | Base62 encoding, Click stream tracking, Referrer/Device metrics, In-memory/Redis caching, TTL links | Days 49–58 | `Planned` |
+| **05** | **URL Shortener & Analytics API** | Base62 encoding, Click stream tracking, Referrer/Device metrics, In-memory/Redis caching, TTL links | Days 49–58 | `Completed` |
 | **06** | **Event Management & Booking API** | Ticket tiers, Atomic reservation, Concurrency management, QR Ticket Generation, Email dispatch | Days 59–70 | `Planned` |
 | **07** | **Asset Management API** | Equipment & License tracking, Employee assignment, Depreciation computation, Audit logging | Days 71–80 | `Planned` |
 | **08** | **Recruiter Email & Pipeline API** | Candidate stages, Templated mail triggers, Webhook listener, Async job queues, Resilient error handling | Days 81–90 | `Planned` |
@@ -82,6 +82,20 @@ A multi-project repository demonstrating backend architectures, clean code princ
 - [x] **Day 46**: Restock & purchase order batch updates
 - [x] **Day 47**: Sales & inventory valuation aggregation analytics
 - [x] **Day 48**: Comprehensive ACID transaction tests & complete documentation
+
+---
+
+### Project 5: URL Shortener & Analytics API (Days 49–58) - `Completed`
+- [x] **Day 49**: Project workspace initialization, config, Express app, health check & MongoDB connection manager
+- [x] **Day 50**: Base62 encoder/decoder, crypto short-code generator, O(1) In-Memory LRU+TTL cache & User/JWT auth
+- [x] **Day 51**: `ShortUrl` schema with Base62 codes, custom alias validation, MongoDB TTL expiration index & click caps
+- [x] **Day 52**: `ClickEvent` click stream model, `User-Agent` parser, referrer domain extractor & SHA-256 IP hashing
+- [x] **Day 53**: Cache-first redirect resolution (`X-Cache: HIT/MISS`) & `410 Gone` expiry/click-cap enforcement
+- [x] **Day 54**: URL CRUD APIs with ownership checks, cache invalidation & sliding-window rate limiting
+- [x] **Day 55**: Link click analytics `$facet` aggregation (daily trends, unique visitors, referrers, devices, browsers)
+- [x] **Day 56**: Overview link performance aggregation & admin cache diagnostics endpoint
+- [x] **Day 57**: Comprehensive unit & API integration test suites (20 tests across 8 suites)
+- [x] **Day 58**: Full documentation sync (`README.md`, `ROADMAP.md`, `CHANGELOG.md`)
 
 ---
 
