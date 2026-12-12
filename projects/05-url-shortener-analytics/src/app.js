@@ -2,7 +2,11 @@ const express = require('express');
 const config = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
+const urlRoutes = require('./routes/url.routes');
+const { redirectShortUrl } = require('./controllers/url.controller');
 const { apiRateLimiter } = require('./middleware/rateLimiter');
+const validate = require('./middleware/validate');
+const { codeParamSchema } = require('./validations/url.validation');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -37,7 +41,9 @@ app.get('/', (_req, res) => {
         health: '/api/v1/health',
         authRegister: '/api/v1/auth/register',
         authLogin: '/api/v1/auth/login',
-        authMe: '/api/v1/auth/me'
+        authMe: '/api/v1/auth/me',
+        urls: '/api/v1/urls',
+        redirect: '/:code'
       }
     },
     'Welcome to URL Shortener & Analytics API'
@@ -49,6 +55,10 @@ app.use('/api/v1/health', healthRoutes);
 
 app.use('/api/v1', apiRateLimiter);
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/urls', urlRoutes);
+
+// Public short-link redirect route (placed after API & health routes)
+app.get('/:code', validate({ params: codeParamSchema }), redirectShortUrl);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
