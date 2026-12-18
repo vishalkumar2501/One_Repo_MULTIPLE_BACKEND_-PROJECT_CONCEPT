@@ -13,7 +13,7 @@ A multi-project repository demonstrating backend architectures, clean code princ
 | **03** | **Blog & Community Platform API** | Role-Based Access Control (RBAC), Nested Comments, Slugs, Full-Text Search, Rate Limiting | Days 25–36 | `Completed` |
 | **04** | **Product Inventory & Order API** | Inventory Management, SKU Tracking, Mongoose Transactions (ACID), Order State Machine, Low-stock alerts | Days 37–48 | `Completed` |
 | **05** | **URL Shortener & Analytics API** | Base62 encoding, Click stream tracking, Referrer/Device metrics, In-memory/Redis caching, TTL links | Days 49–58 | `Completed` |
-| **06** | **Event Management & Booking API** | Ticket tiers, Atomic reservation, Concurrency management, QR Ticket Generation, Email dispatch | Days 59–70 | `Planned` |
+| **06** | **Event Management & Booking API** | Ticket tiers, Atomic reservation, Concurrency management, QR Ticket Generation, Email dispatch | Days 59–70 | `Completed` |
 | **07** | **Asset Management API** | Equipment & License tracking, Employee assignment, Depreciation computation, Audit logging | Days 71–80 | `Planned` |
 | **08** | **Recruiter Email & Pipeline API** | Candidate stages, Templated mail triggers, Webhook listener, Async job queues, Resilient error handling | Days 81–90 | `Planned` |
 
@@ -96,6 +96,22 @@ A multi-project repository demonstrating backend architectures, clean code princ
 - [x] **Day 56**: Overview link performance aggregation & admin cache diagnostics endpoint
 - [x] **Day 57**: Comprehensive unit & API integration test suites (20 tests across 8 suites)
 - [x] **Day 58**: Full documentation sync (`README.md`, `ROADMAP.md`, `CHANGELOG.md`)
+
+---
+
+### Project 6: Event Management & Booking API (Days 59–70) - `Completed`
+- [x] **Day 59**: Project workspace initialization, config, Express app, health check & MongoDB ACID transaction helper
+- [x] **Day 60**: User model, JWT auth & 4-tier RBAC (`attendee`, `staff`, `organizer`, `admin`)
+- [x] **Day 61**: HMAC-SHA256 QR ticket signer/verifier, QR SVG generator & asynchronous `EmailDispatcher`
+- [x] **Day 62**: `Event` & `ticketTier` schemas with optimistic concurrency & atomic seat methods
+- [x] **Day 63**: Event service, validations & CRUD/publishing routes
+- [x] **Day 64**: Event filtering, city/category search & ownership tests
+- [x] **Day 65**: `Booking` schema with TTL holds, booking references & embedded signed tickets
+- [x] **Day 66**: Atomic seat reservation (`reserveSeatsAtomic`) preventing concurrent overselling
+- [x] **Day 67**: Transactional booking confirmation (`confirmSeatsAtomic`), QR ticket issuance & confirmation email dispatch
+- [x] **Day 68**: Booking cancellation/refund rollback (`releaseSeatsAtomic`) & cancellation email dispatch
+- [x] **Day 69**: Staff QR gate verification (`verify-qr`), duplicate scan prevention (`409 Conflict`) & event tier summary
+- [x] **Day 70**: Comprehensive concurrency/QR tests (17 tests across 7 suites) & full documentation sync
 
 ---
 

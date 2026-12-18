@@ -4,7 +4,7 @@
   "description": "Multi-project backend engineering portfolio showcasing RESTful APIs, authentication, MongoDB schemas, aggregation, RBAC, and advanced backend patterns in Node.js.",
   "private": true,
   "scripts": {
-    "test": "npm run test:project-01 && npm run test:project-02 && npm run test:project-03 && npm run test:project-04 && npm run test:project-05",
+    "test": "npm run test:project-01 && npm run test:project-02 && npm run test:project-03 && npm run test:project-04 && npm run test:project-05 && npm run test:project-06",
     "start:project-01": "npm --prefix projects/01-job-application-tracker start",
     "dev:project-01": "npm --prefix projects/01-job-application-tracker run dev",
     "test:project-01": "npm --prefix projects/01-job-application-tracker test",
@@ -19,7 +19,10 @@
     "test:project-04": "npm --prefix projects/04-product-inventory-orders test",
     "start:project-05": "npm --prefix projects/05-url-shortener-analytics start",
     "dev:project-05": "npm --prefix projects/05-url-shortener-analytics run dev",
-    "test:project-05": "npm --prefix projects/05-url-shortener-analytics test"
+    "test:project-05": "npm --prefix projects/05-url-shortener-analytics test",
+    "start:project-06": "npm --prefix projects/06-event-management-booking start",
+    "dev:project-06": "npm --prefix projects/06-event-management-booking run dev",
+    "test:project-06": "npm --prefix projects/06-event-management-booking test"
   },
   "keywords": [
     "nodejs",

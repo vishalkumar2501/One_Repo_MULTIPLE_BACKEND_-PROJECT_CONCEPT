@@ -4,6 +4,20 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 59–70] - 2026-12-18
+
+### Added
+- **Project 06 (Event Management & Booking API) - Completed (Days 59–70)**:
+  - **Core Server, QR Ticket Signer & Email Dispatcher (`src/utils/qrTicket.js`, `src/utils/mailer.js`)**:
+    - Tamper-proof HMAC-SHA256 QR ticket signing/verification (`createSignedTicketPayload`, `verifySignedTicketPayload`), 21×21 QR SVG generator (`generateQrSvg`), and asynchronous `EmailDispatcher` for booking confirmations & cancellations.
+  - **Events & Ticket Tiers (`src/models/event.model.js`, `src/services/event.service.js`, `src/controllers/event.controller.js`)**:
+    - Multi-tier ticket inventory (`totalSeats`, `reservedSeats`, `soldSeats`, `maxPerBooking`), optimistic concurrency, and atomic MongoDB `findOneAndUpdate` seat helpers (`reserveSeatsAtomic`, `confirmSeatsAtomic`, `releaseSeatsAtomic`).
+  - **Atomic Bookings, QR Check-In & Analytics (`src/models/booking.model.js`, `src/services/booking.service.js`, `src/controllers/booking.controller.js`)**:
+    - Concurrent-safe seat holds (`POST /api/v1/bookings/hold`), transactional confirmation with QR issuance & email (`POST /api/v1/bookings/:id/confirm`), rollback cancellation (`POST /api/v1/bookings/:id/cancel`), staff gate QR verification (`POST /api/v1/bookings/verify-qr`), and tier occupancy summary (`GET /api/v1/bookings/events/:eventId/summary`).
+  - **Tests, Root Scripts & Docs**:
+    - Added 17 passing tests across 7 suites; all 6 completed projects pass **513 tests across 131 suites**.
+    - Added `start:project-06`, `dev:project-06`, `test:project-06` to root `package.json` and synced `README.md`, `ROADMAP.md`, and `projects/06-event-management-booking/README.md`.
+
 ## [Days 49–58] - 2026-12-12
 
 ### Added
