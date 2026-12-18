@@ -4,6 +4,20 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 81–90] - 2026-12-19
+
+### Added
+- **Project 08 (Recruiter Email & Pipeline API) - Completed (Days 81–90)**:
+  - **Template Engine, Async Queue & Security (`src/utils/templateEngine.js`, `src/utils/jobQueue.js`, `src/utils/webhookSignature.js`, `src/models/user.model.js`)**:
+    - Safe `{{variable}}` interpolation & placeholder extraction, in-process async job queue with exponential backoff and Dead-Letter Queue (DLQ), timing-safe HMAC-SHA256 webhook signing/verification, and 4-tier RBAC (`interviewer`, `recruiter`, `hiring_manager`, `admin`).
+  - **Templates, Candidate Pipeline FSM & Delivery Logs (`src/models/{emailTemplate,candidate,emailDeliveryLog}.model.js`, `src/services/pipeline.service.js`)**:
+    - Email template CRUD APIs, candidate intake & search, finite state machine stage transitions (`applied`, `screening`, `interview`, `offer`, `hired`, `rejected`, `withdrawn`) with stage history, and automated or manual templated email queueing.
+  - **Webhooks, DLQ Recovery & Funnel Analytics (`src/controllers/webhook.controller.js`, `src/controllers/candidate.controller.js`)**:
+    - Signed webhook ingestion (`POST /api/v1/webhooks/email-events`), queue diagnostics & DLQ retry endpoints (`/api/v1/webhooks/queue/stats`, `/api/v1/webhooks/queue/retry-dlq`), and recruiting funnel + email delivery analytics (`GET /api/v1/candidates/analytics/funnel`).
+  - **Tests, Root Scripts & Docs**:
+    - Added 16 passing tests across 8 suites; all 8 completed projects pass **543 tests across 144 suites**.
+    - Added `start:project-08`, `dev:project-08`, `test:project-08` to root `package.json` and synced `README.md`, `ROADMAP.md`, and `projects/08-recruiter-email-pipeline/README.md`.
+
 ## [Days 71–80] - 2026-12-18
 
 ### Added

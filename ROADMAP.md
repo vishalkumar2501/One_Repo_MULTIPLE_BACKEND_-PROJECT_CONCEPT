@@ -15,7 +15,7 @@ A multi-project repository demonstrating backend architectures, clean code princ
 | **05** | **URL Shortener & Analytics API** | Base62 encoding, Click stream tracking, Referrer/Device metrics, In-memory/Redis caching, TTL links | Days 49–58 | `Completed` |
 | **06** | **Event Management & Booking API** | Ticket tiers, Atomic reservation, Concurrency management, QR Ticket Generation, Email dispatch | Days 59–70 | `Completed` |
 | **07** | **Asset Management API** | Equipment & License tracking, Employee assignment, Depreciation computation, Audit logging | Days 71–80 | `Completed` |
-| **08** | **Recruiter Email & Pipeline API** | Candidate stages, Templated mail triggers, Webhook listener, Async job queues, Resilient error handling | Days 81–90 | `Planned` |
+| **08** | **Recruiter Email & Pipeline API** | Candidate stages, Templated mail triggers, Webhook listener, Async job queues, Resilient error handling | Days 81–90 | `Completed` |
 
 ---
 
@@ -129,4 +129,18 @@ A multi-project repository demonstrating backend architectures, clean code princ
 
 ---
 
-*Roadmap will be dynamically updated as each development day is completed.*
+### Project 8: Recruiter Email & Pipeline API (Days 81–90) - `Completed`
+- [x] **Day 81**: Project workspace initialization, config, Express app, health & queue telemetry
+- [x] **Day 82**: User model, JWT auth & 4-tier RBAC (`interviewer`, `recruiter`, `hiring_manager`, `admin`)
+- [x] **Day 83**: Safe `{{variable}}` template interpolation engine, async job queue with backoff/DLQ & HMAC webhook signing
+- [x] **Day 84**: `EmailTemplate`, `Candidate` (FSM stage graph) & `EmailDeliveryLog` schemas
+- [x] **Day 85**: Email Template CRUD APIs with automatic placeholder extraction & strict-mode validation
+- [x] **Day 86**: Candidate intake, stage transition FSM & automated templated email queueing
+- [x] **Day 87**: HMAC-SHA256 webhook verification & delivery log event synchronization
+- [x] **Day 88**: Dead-letter queue (DLQ) telemetry & authorized recovery endpoints
+- [x] **Day 89**: Candidate recruiting funnel & email delivery analytics aggregation (`GET /api/v1/candidates/analytics/funnel`)
+- [x] **Day 90**: Comprehensive test suites (16 tests across 8 suites) & full repository documentation sync
+
+---
+
+*Roadmap completed across all 8 backend projects (Days 1–90).*
