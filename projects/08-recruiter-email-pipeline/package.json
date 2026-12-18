@@ -1,0 +1,36 @@
+{
+  "name": "08-recruiter-email-pipeline",
+  "version": "1.0.0",
+  "description": "Recruiter Email Automation & Candidate Pipeline REST API with Stage State Machine, Templated Mail Triggers, Async Retry/DLQ Job Queue, and Signed Webhook Listeners - Project 08 of Multi-Backend Concept Series",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "recruiter-pipeline",
+    "ats",
+    "email-automation",
+    "job-queue",
+    "dead-letter-queue",
+    "webhooks",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest-api"
+  ],
+  "author": "Vishal Kumar",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "joi": "^18.2.9",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
