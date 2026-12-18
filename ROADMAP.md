@@ -14,7 +14,7 @@ A multi-project repository demonstrating backend architectures, clean code princ
 | **04** | **Product Inventory & Order API** | Inventory Management, SKU Tracking, Mongoose Transactions (ACID), Order State Machine, Low-stock alerts | Days 37–48 | `Completed` |
 | **05** | **URL Shortener & Analytics API** | Base62 encoding, Click stream tracking, Referrer/Device metrics, In-memory/Redis caching, TTL links | Days 49–58 | `Completed` |
 | **06** | **Event Management & Booking API** | Ticket tiers, Atomic reservation, Concurrency management, QR Ticket Generation, Email dispatch | Days 59–70 | `Completed` |
-| **07** | **Asset Management API** | Equipment & License tracking, Employee assignment, Depreciation computation, Audit logging | Days 71–80 | `Planned` |
+| **07** | **Asset Management API** | Equipment & License tracking, Employee assignment, Depreciation computation, Audit logging | Days 71–80 | `Completed` |
 | **08** | **Recruiter Email & Pipeline API** | Candidate stages, Templated mail triggers, Webhook listener, Async job queues, Resilient error handling | Days 81–90 | `Planned` |
 
 ---
@@ -112,6 +112,20 @@ A multi-project repository demonstrating backend architectures, clean code princ
 - [x] **Day 68**: Booking cancellation/refund rollback (`releaseSeatsAtomic`) & cancellation email dispatch
 - [x] **Day 69**: Staff QR gate verification (`verify-qr`), duplicate scan prevention (`409 Conflict`) & event tier summary
 - [x] **Day 70**: Comprehensive concurrency/QR tests (17 tests across 7 suites) & full documentation sync
+
+---
+
+### Project 7: IT Asset Management API (Days 71–80) - `Completed`
+- [x] **Day 71**: Project workspace initialization, config, Express app, health check & MongoDB ACID transaction helper
+- [x] **Day 72**: User model with department/employeeCode, JWT auth & 4-tier RBAC (`employee`, `it_support`, `asset_manager`, `admin`)
+- [x] **Day 73**: Multi-method Depreciation Computation Engine (`straight_line`, `double_declining`, `sum_of_years`)
+- [x] **Day 74**: `Asset` equipment schema with `assetTag`/`serialNumber` indexes & warranty/depreciation helpers
+- [x] **Day 75**: `License` schema with atomic seat allocation/revocation & expiration tracking
+- [x] **Day 76**: Asset & License CRUD APIs, depreciation endpoint & warranty/license expiry alerts
+- [x] **Day 77**: `AuditLog` immutable history schema & transactional custody assignment/return workflows
+- [x] **Day 78**: Asset maintenance/retired/lost/disposed transitions & license seat assign/revoke endpoints
+- [x] **Day 79**: Portfolio hardware valuation & software seat utilization analytics (`GET /api/v1/audit/portfolio`)
+- [x] **Day 80**: Comprehensive test suites (14 tests across 5 suites) & full documentation sync
 
 ---
 

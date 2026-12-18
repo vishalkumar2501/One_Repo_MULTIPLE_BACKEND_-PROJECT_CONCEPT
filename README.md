@@ -27,8 +27,8 @@ A structured, production-focused monorepo housing multiple practical backend pro
 | **04** | [Product Inventory & Order API](projects/04-product-inventory-orders) | E-commerce inventory, SKU tracking, ACID transactions, order state machine, audit trail, and valuation analytics. | Express, Mongoose Transactions | ✅ *Completed* | 23 passing |
 | **05** | [URL Shortener & Analytics API](projects/05-url-shortener-analytics) | High-throughput URL shortening service with Base62 encoding, LRU+TTL cache, click stream analytics, and rate limiting. | Express, In-memory Cache | ✅ *Completed* | 20 passing |
 | **06** | [Event Management & Booking API](projects/06-event-management-booking) | Ticket tiers, atomic seat reservation, concurrency control, HMAC-SHA256 QR tickets, and async email dispatch. | Express, Concurrency handling | ✅ *Completed* | 17 passing |
-| **07** | Asset Management API | IT asset life-cycle management, employee assignment, and depreciation tracking. | Express, MongoDB | 🟡 *Next Up* | — |
-| **08** | Recruiter Email & Pipeline API | Candidate pipeline automation, templated notifications, and webhook handlers. | Express, Background Tasks | ⚪ *Planned* | — |
+| **07** | [Asset Management API](projects/07-asset-management) | IT equipment & software license tracking, employee assignment lifecycle, depreciation schedules, and audit logs. | Express, MongoDB | ✅ *Completed* | 14 passing |
+| **08** | Recruiter Email & Pipeline API | Candidate pipeline automation, templated notifications, and webhook handlers. | Express, Background Tasks | 🟡 *Next Up* | — |
 
 ---
 
@@ -56,7 +56,7 @@ Navigate to any individual project directory or use root scripts:
 git clone https://github.com/vishalkumar2501/One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT.git
 cd One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT
 
-# Run all automated tests across completed projects (513 tests total)
+# Run all automated tests across completed projects (527 tests total)
 npm test
 
 # Run individual projects in development mode
@@ -66,6 +66,7 @@ npm run dev:project-03   # Blog & Community Platform (Port 5002)
 npm run dev:project-04   # Product Inventory & Order API (Port 5003)
 npm run dev:project-05   # URL Shortener & Analytics API (Port 5004)
 npm run dev:project-06   # Event Management & Booking API (Port 5005)
+npm run dev:project-07   # IT Asset Management API (Port 5006)
 
 # Or run directly inside a project folder
 cd projects/03-blog-community-platform

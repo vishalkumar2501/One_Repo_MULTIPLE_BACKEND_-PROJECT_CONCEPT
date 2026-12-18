@@ -7,7 +7,10 @@ const {
   getAssetDepreciation,
   createAsset,
   updateAsset,
-  deleteAsset
+  deleteAsset,
+  assignAsset,
+  returnAsset,
+  transitionAsset
 } = require('../controllers/asset.controller');
 const { authenticate, authorize, requireMinRole } = require('../middleware/auth');
 const validate = require('../middleware/validate');
@@ -15,7 +18,9 @@ const {
   idParamSchema,
   createAssetSchema,
   updateAssetSchema,
-  queryAssetsSchema
+  queryAssetsSchema,
+  assignUserSchema,
+  returnOrTransitionSchema
 } = require('../validations/asset.validation');
 
 router.use(authenticate);
@@ -39,6 +44,27 @@ router.patch(
   requireMinRole('asset_manager'),
   validate({ params: idParamSchema, body: updateAssetSchema }),
   updateAsset
+);
+
+router.post(
+  '/:id/assign',
+  requireMinRole('it_support'),
+  validate({ params: idParamSchema, body: assignUserSchema }),
+  assignAsset
+);
+
+router.post(
+  '/:id/return',
+  requireMinRole('it_support'),
+  validate({ params: idParamSchema, body: returnOrTransitionSchema }),
+  returnAsset
+);
+
+router.patch(
+  '/:id/status',
+  requireMinRole('asset_manager'),
+  validate({ params: idParamSchema, body: returnOrTransitionSchema }),
+  transitionAsset
 );
 
 router.delete(

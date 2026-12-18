@@ -4,14 +4,17 @@ const {
   getLicenses,
   getExpiringLicenses,
   createLicense,
-  updateLicense
+  updateLicense,
+  assignSeat,
+  revokeSeat
 } = require('../controllers/license.controller');
 const { authenticate, requireMinRole } = require('../middleware/auth');
 const validate = require('../middleware/validate');
 const {
   idParamSchema,
   createLicenseSchema,
-  updateLicenseSchema
+  updateLicenseSchema,
+  assignUserSchema
 } = require('../validations/asset.validation');
 
 router.use(authenticate);
@@ -31,6 +34,20 @@ router.patch(
   requireMinRole('asset_manager'),
   validate({ params: idParamSchema, body: updateLicenseSchema }),
   updateLicense
+);
+
+router.post(
+  '/:id/assign',
+  requireMinRole('it_support'),
+  validate({ params: idParamSchema, body: assignUserSchema }),
+  assignSeat
+);
+
+router.post(
+  '/:id/revoke',
+  requireMinRole('it_support'),
+  validate({ params: idParamSchema, body: assignUserSchema }),
+  revokeSeat
 );
 
 module.exports = router;

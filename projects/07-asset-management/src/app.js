@@ -4,6 +4,7 @@ const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
 const assetRoutes = require('./routes/asset.routes');
 const licenseRoutes = require('./routes/license.routes');
+const auditRoutes = require('./routes/audit.routes');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -26,7 +27,7 @@ app.get('/', (_req, res) => {
     {
       project: '07-asset-management',
       version: '1.0.0',
-      status: 'In Development',
+      status: 'Online',
       concepts: [
         'IT Equipment & Software License Tracking',
         'Employee Asset Assignment Lifecycle',
@@ -41,7 +42,9 @@ app.get('/', (_req, res) => {
         assets: '/api/v1/assets',
         warrantyAlerts: '/api/v1/assets/alerts/warranties',
         licenses: '/api/v1/licenses',
-        licenseAlerts: '/api/v1/licenses/alerts/expiring'
+        licenseAlerts: '/api/v1/licenses/alerts/expiring',
+        auditLogs: '/api/v1/audit/logs',
+        portfolioSummary: '/api/v1/audit/portfolio'
       }
     },
     'Welcome to IT Asset Management API'
@@ -53,6 +56,7 @@ app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/assets', assetRoutes);
 app.use('/api/v1/licenses', licenseRoutes);
+app.use('/api/v1/audit', auditRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

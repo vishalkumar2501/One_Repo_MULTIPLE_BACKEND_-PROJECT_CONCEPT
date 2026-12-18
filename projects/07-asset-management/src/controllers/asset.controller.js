@@ -1,5 +1,6 @@
 const Asset = require('../models/asset.model');
 const AuditLog = require('../models/auditLog.model');
+const lifecycleService = require('../services/lifecycle.service');
 const config = require('../config/env');
 const ApiResponse = require('../utils/apiResponse');
 const ApiError = require('../utils/apiError');
@@ -201,6 +202,39 @@ const deleteAsset = asyncHandler(async (req, res) => {
   ApiResponse.ok(res, { id: asset._id }, 'Asset deleted successfully');
 });
 
+const assignAsset = asyncHandler(async (req, res) => {
+  const asset = await lifecycleService.assignAssetToEmployee({
+    assetId: req.params.id,
+    employeeId: req.body.userId,
+    reason: req.body.reason,
+    performedBy: req.user._id
+  });
+
+  ApiResponse.ok(res, { asset }, 'Asset assigned to employee successfully');
+});
+
+const returnAsset = asyncHandler(async (req, res) => {
+  const asset = await lifecycleService.returnAssetFromEmployee({
+    assetId: req.params.id,
+    nextStatus: (req.body && req.body.status) || 'available',
+    reason: req.body && req.body.reason,
+    performedBy: req.user._id
+  });
+
+  ApiResponse.ok(res, { asset }, 'Asset returned to inventory successfully');
+});
+
+const transitionAsset = asyncHandler(async (req, res) => {
+  const asset = await lifecycleService.transitionAssetStatus({
+    assetId: req.params.id,
+    nextStatus: req.body.status,
+    reason: req.body.reason,
+    performedBy: req.user._id
+  });
+
+  ApiResponse.ok(res, { asset }, `Asset transitioned to "${asset.status}"`);
+});
+
 module.exports = {
   getAssets,
   getExpiringWarranties,
@@ -208,5 +242,8 @@ module.exports = {
   getAssetDepreciation,
   createAsset,
   updateAsset,
-  deleteAsset
+  deleteAsset,
+  assignAsset,
+  returnAsset,
+  transitionAsset
 };

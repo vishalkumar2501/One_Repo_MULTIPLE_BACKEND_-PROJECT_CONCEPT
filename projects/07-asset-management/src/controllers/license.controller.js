@@ -1,4 +1,5 @@
 const License = require('../models/license.model');
+const lifecycleService = require('../services/lifecycle.service');
 const ApiResponse = require('../utils/apiResponse');
 const ApiError = require('../utils/apiError');
 const asyncHandler = require('../utils/asyncHandler');
@@ -75,9 +76,33 @@ const updateLicense = asyncHandler(async (req, res) => {
   ApiResponse.ok(res, { license }, 'Software license updated successfully');
 });
 
+const assignSeat = asyncHandler(async (req, res) => {
+  const license = await lifecycleService.assignLicenseSeat({
+    licenseId: req.params.id,
+    employeeId: req.body.userId,
+    reason: req.body.reason,
+    performedBy: req.user._id
+  });
+
+  ApiResponse.ok(res, { license }, 'Software license seat assigned successfully');
+});
+
+const revokeSeat = asyncHandler(async (req, res) => {
+  const license = await lifecycleService.revokeLicenseSeat({
+    licenseId: req.params.id,
+    employeeId: req.body.userId,
+    reason: req.body.reason,
+    performedBy: req.user._id
+  });
+
+  ApiResponse.ok(res, { license }, 'Software license seat revoked successfully');
+});
+
 module.exports = {
   getLicenses,
   getExpiringLicenses,
   createLicense,
-  updateLicense
+  updateLicense,
+  assignSeat,
+  revokeSeat
 };

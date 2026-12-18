@@ -4,6 +4,20 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 71–80] - 2026-12-18
+
+### Added
+- **Project 07 (IT Asset Management API) - Completed (Days 71–80)**:
+  - **Depreciation Engine & Auth (`src/utils/depreciation.js`, `src/models/user.model.js`)**:
+    - Straight-Line, Double Declining Balance, and Sum-of-Years-Digits depreciation schedules with prorated current book value and 4-tier RBAC (`employee`, `it_support`, `asset_manager`, `admin`).
+  - **Equipment & Software Licenses (`src/models/asset.model.js`, `src/models/license.model.js`)**:
+    - Hardware inventory CRUD, warranty expiration alerts, depreciation schedule endpoint, software license tracking, and atomic seat allocation/revocation (`assignSeatAtomic`, `revokeSeatAtomic`).
+  - **Custody Lifecycle, Audit Logs & Portfolio Analytics (`src/services/lifecycle.service.js`, `src/models/auditLog.model.js`, `src/controllers/audit.controller.js`)**:
+    - Transactional employee asset assignment/return, lifecycle state transitions (`maintenance`, `retired`, `lost`, `disposed`), immutable `AuditLog` records, and hardware/software portfolio valuation summary (`GET /api/v1/audit/portfolio`).
+  - **Tests, Root Scripts & Docs**:
+    - Added 14 passing tests across 5 suites; all 7 completed projects pass **527 tests across 136 suites**.
+    - Added `start:project-07`, `dev:project-07`, `test:project-07` to root `package.json` and synced `README.md`, `ROADMAP.md`, and `projects/07-asset-management/README.md`.
+
 ## [Days 59–70] - 2026-12-18
 
 ### Added
