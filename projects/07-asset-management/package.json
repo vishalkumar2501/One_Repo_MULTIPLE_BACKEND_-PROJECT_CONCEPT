@@ -1,0 +1,35 @@
+{
+  "name": "07-asset-management",
+  "version": "1.0.0",
+  "description": "IT Asset & Software License Management REST API with Equipment Lifecycle, Employee Assignment, Depreciation Computation, and Audit Logging - Project 07 of Multi-Backend Concept Series",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "asset-management",
+    "it-assets",
+    "software-licenses",
+    "depreciation",
+    "audit-logging",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest-api"
+  ],
+  "author": "Vishal Kumar",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "joi": "^18.2.9",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
