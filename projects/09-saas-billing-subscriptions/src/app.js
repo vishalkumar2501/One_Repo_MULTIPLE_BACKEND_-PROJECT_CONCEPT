@@ -6,6 +6,8 @@ const organizationRoutes = require('./routes/organization.routes');
 const planRoutes = require('./routes/plan.routes');
 const subscriptionRoutes = require('./routes/subscription.routes');
 const usageRoutes = require('./routes/usage.routes');
+const invoiceRoutes = require('./routes/invoice.routes');
+const webhookRoutes = require('./routes/webhook.routes');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -44,7 +46,10 @@ app.get('/', (_req, res) => {
         organizations: '/api/v1/organizations',
         plans: '/api/v1/plans',
         subscriptions: '/api/v1/subscriptions',
-        usage: '/api/v1/usage'
+        usage: '/api/v1/usage',
+        invoices: '/api/v1/invoices',
+        revenueAnalytics: '/api/v1/invoices/analytics/revenue',
+        paymentWebhooks: '/api/v1/webhooks/payment-events'
       }
     },
     'Welcome to Multi-Tenant SaaS Billing & Subscription API'
@@ -58,6 +63,8 @@ app.use('/api/v1/organizations', organizationRoutes);
 app.use('/api/v1/plans', planRoutes);
 app.use('/api/v1/subscriptions', subscriptionRoutes);
 app.use('/api/v1/usage', usageRoutes);
+app.use('/api/v1/invoices', invoiceRoutes);
+app.use('/api/v1/webhooks', webhookRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

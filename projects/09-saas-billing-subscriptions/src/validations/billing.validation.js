@@ -110,6 +110,39 @@ const usageSummaryQuerySchema = {
   })
 };
 
+const generateInvoiceSchema = {
+  body: Joi.object({
+    billingPeriodKey: Joi.string()
+      .pattern(/^\d{4}-\d{2}$/)
+      .optional(),
+    idempotencyKey: Joi.string().trim().min(4).max(120).optional()
+  })
+};
+
+const listInvoicesQuerySchema = {
+  query: Joi.object({
+    status: Joi.string().valid('draft', 'open', 'paid', 'void', 'uncollectible').optional(),
+    billingPeriodKey: Joi.string()
+      .pattern(/^\d{4}-\d{2}$/)
+      .optional(),
+    page: Joi.number().integer().min(1).default(1),
+    limit: Joi.number().integer().min(1).max(100).default(20)
+  })
+};
+
+const paymentWebhookSchema = {
+  body: Joi.object({
+    eventId: Joi.string().trim().min(4).max(120).required(),
+    eventType: Joi.string()
+      .valid('invoice.payment_succeeded', 'invoice.payment_failed', 'invoice.voided')
+      .required(),
+    invoiceId: objectIdSchema.required(),
+    amountPaidCents: Joi.number().integer().min(0).optional(),
+    paymentReference: Joi.string().trim().max(120).optional(),
+    failureReason: Joi.string().trim().max(240).optional()
+  })
+};
+
 module.exports = {
   createOrganizationSchema,
   addMemberSchema,
@@ -118,5 +151,8 @@ module.exports = {
   changePlanSchema,
   cancelSubscriptionSchema,
   recordUsageSchema,
-  usageSummaryQuerySchema
+  usageSummaryQuerySchema,
+  generateInvoiceSchema,
+  listInvoicesQuerySchema,
+  paymentWebhookSchema
 };
