@@ -16,6 +16,7 @@ A multi-project repository demonstrating backend architectures, clean code princ
 | **06** | **Event Management & Booking API** | Ticket tiers, Atomic reservation, Concurrency management, QR Ticket Generation, Email dispatch | Days 59–70 | `Completed` |
 | **07** | **Asset Management API** | Equipment & License tracking, Employee assignment, Depreciation computation, Audit logging | Days 71–80 | `Completed` |
 | **08** | **Recruiter Email & Pipeline API** | Candidate stages, Templated mail triggers, Webhook listener, Async job queues, Resilient error handling | Days 81–90 | `Completed` |
+| **09** | **Multi-Tenant SaaS Billing & Subscription API** | Multi-tenancy, Subscription FSM, Mid-cycle proration, Metered usage, Invoicing, Idempotent webhooks | Days 91–100 | `Completed` |
 
 ---
 
@@ -143,4 +144,18 @@ A multi-project repository demonstrating backend architectures, clean code princ
 
 ---
 
-*Roadmap completed across all 8 backend projects (Days 1–90).*
+### Project 9: Multi-Tenant SaaS Billing & Subscription API (Days 91–100) - `Completed`
+- [x] **Day 91**: Project workspace initialization, config, Express app, health & ACID transaction helper
+- [x] **Day 92**: User RBAC, multi-tenant `Organization` schema & `requireTenant` isolation middleware
+- [x] **Day 93**: Integer-cents `proration.js` math & HMAC-SHA256 `idempotency.js` replay verifier
+- [x] **Day 94**: `Plan` catalog, `Subscription` FSM & plan-change mid-cycle proration service
+- [x] **Day 95**: `UsageRecord` schema & idempotent metered usage ingestion (`Idempotency-Key`)
+- [x] **Day 96**: Tenant usage summary & overage calculation APIs
+- [x] **Day 97**: `Invoice` schema & transactional period invoice generator (base + seats + proration + overage + tax - credits)
+- [x] **Day 98**: `WebhookEvent` deduplication log, HMAC payment webhook processor & MRR/ARR revenue analytics
+- [x] **Day 99**: Comprehensive test suites (15 tests across 5 suites)
+- [x] **Day 100**: Root monorepo scripts & full documentation sync (`README.md`, `ROADMAP.md`, `CHANGELOG.md`)
+
+---
+
+*Roadmap completed across all 9 backend projects (Days 1–100).*

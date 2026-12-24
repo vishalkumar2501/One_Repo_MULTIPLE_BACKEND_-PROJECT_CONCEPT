@@ -4,6 +4,20 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 91–100] - 2026-12-24
+
+### Added
+- **Project 09 (Multi-Tenant SaaS Billing & Subscription API) - Completed (Days 91–100)**:
+  - **Multi-Tenancy, Proration & Idempotency (`src/middleware/tenantContext.js`, `src/utils/proration.js`, `src/utils/idempotency.js`, `src/models/{user,organization}.model.js`)**:
+    - Tenant isolation middleware (`X-Organization-Id` / `:orgId`) with per-tenant RBAC (`member`, `billing_viewer`, `org_admin`), integer-cents mid-cycle proration & tax/credit math, and constant-time HMAC-SHA256 webhook signature + timestamp replay verification.
+  - **Plans, Subscription FSM & Metered Usage (`src/models/{plan,subscription,usageRecord}.model.js`, `src/services/subscription.service.js`)**:
+    - Configurable SaaS pricing plans with entitlements & overage rates, subscription lifecycle FSM (`trialing`, `active`, `past_due`, `paused`, `canceled`, `expired`) with immutable plan snapshots, mid-cycle upgrade/downgrade proration, and `Idempotency-Key` deduplicated metered usage ingestion.
+  - **Invoicing Engine, Payment Webhooks & MRR Analytics (`src/models/{invoice,webhookEvent}.model.js`, `src/services/invoice.service.js`)**:
+    - Transactional period invoice generator (`POST /api/v1/invoices/generate`) combining base plan, extra seats, proration adjustments, metered overages, tax, and credits; idempotent `POST /api/v1/webhooks/payment-events` processor; and `$facet` MRR/ARR/overage revenue analytics (`GET /api/v1/invoices/analytics/revenue`).
+  - **Tests, Root Scripts & Docs**:
+    - Added 15 passing tests across 5 suites; all 9 completed projects pass **558 tests across 149 suites**.
+    - Added `start:project-09`, `dev:project-09`, `test:project-09` to root `package.json` and synced `README.md`, `ROADMAP.md`, and `projects/09-saas-billing-subscriptions/README.md`.
+
 ## [Days 81–90] - 2026-12-19
 
 ### Added

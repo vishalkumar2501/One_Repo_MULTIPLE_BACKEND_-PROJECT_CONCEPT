@@ -4,7 +4,7 @@
   "description": "Multi-project backend engineering portfolio showcasing RESTful APIs, authentication, MongoDB schemas, aggregation, RBAC, and advanced backend patterns in Node.js.",
   "private": true,
   "scripts": {
-    "test": "npm run test:project-01 && npm run test:project-02 && npm run test:project-03 && npm run test:project-04 && npm run test:project-05 && npm run test:project-06 && npm run test:project-07 && npm run test:project-08",
+    "test": "npm run test:project-01 && npm run test:project-02 && npm run test:project-03 && npm run test:project-04 && npm run test:project-05 && npm run test:project-06 && npm run test:project-07 && npm run test:project-08 && npm run test:project-09",
     "start:project-01": "npm --prefix projects/01-job-application-tracker start",
     "dev:project-01": "npm --prefix projects/01-job-application-tracker run dev",
     "test:project-01": "npm --prefix projects/01-job-application-tracker test",
@@ -28,7 +28,10 @@
     "test:project-07": "npm --prefix projects/07-asset-management test",
     "start:project-08": "npm --prefix projects/08-recruiter-email-pipeline start",
     "dev:project-08": "npm --prefix projects/08-recruiter-email-pipeline run dev",
-    "test:project-08": "npm --prefix projects/08-recruiter-email-pipeline test"
+    "test:project-08": "npm --prefix projects/08-recruiter-email-pipeline test",
+    "start:project-09": "npm --prefix projects/09-saas-billing-subscriptions start",
+    "dev:project-09": "npm --prefix projects/09-saas-billing-subscriptions run dev",
+    "test:project-09": "npm --prefix projects/09-saas-billing-subscriptions test"
   },
   "keywords": [
     "nodejs",
