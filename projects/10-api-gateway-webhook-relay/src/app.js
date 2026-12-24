@@ -2,6 +2,9 @@ const express = require('express');
 const config = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
+const apiKeyRoutes = require('./routes/apiKey.routes');
+const endpointRoutes = require('./routes/endpoint.routes');
+const relayRoutes = require('./routes/relay.routes');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -36,7 +39,13 @@ app.get('/', (_req, res) => {
         health: '/api/v1/health',
         authRegister: '/api/v1/auth/register',
         authLogin: '/api/v1/auth/login',
-        authMe: '/api/v1/auth/me'
+        authMe: '/api/v1/auth/me',
+        apiKeys: '/api/v1/api-keys',
+        endpoints: '/api/v1/endpoints',
+        relayEvents: '/api/v1/relay/events',
+        relayDeliveries: '/api/v1/relay/deliveries',
+        relayDlqRetry: '/api/v1/relay/dlq/retry',
+        circuits: '/api/v1/relay/circuits'
       }
     },
     'Welcome to API Gateway, Webhook Relay & Notification Hub'
@@ -46,6 +55,9 @@ app.get('/', (_req, res) => {
 app.use('/health', healthRoutes);
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/api-keys', apiKeyRoutes);
+app.use('/api/v1/endpoints', endpointRoutes);
+app.use('/api/v1/relay', relayRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

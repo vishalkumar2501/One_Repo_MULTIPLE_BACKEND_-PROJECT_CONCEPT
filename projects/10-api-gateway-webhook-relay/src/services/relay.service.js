@@ -124,6 +124,7 @@ async function publishWebhookEvent(ownerId, payload) {
     const jobPromise = webhookRelayQueue.enqueue({
       deliveryId: delivery._id.toString(),
       endpointId: endpoint._id.toString(),
+      ownerId: ownerId.toString(),
       url: endpoint.url,
       payload: envelope,
       maxRetries: endpoint.maxRetries,
