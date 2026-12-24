@@ -17,6 +17,7 @@ A multi-project repository demonstrating backend architectures, clean code princ
 | **07** | **Asset Management API** | Equipment & License tracking, Employee assignment, Depreciation computation, Audit logging | Days 71–80 | `Completed` |
 | **08** | **Recruiter Email & Pipeline API** | Candidate stages, Templated mail triggers, Webhook listener, Async job queues, Resilient error handling | Days 81–90 | `Completed` |
 | **09** | **Multi-Tenant SaaS Billing & Subscription API** | Multi-tenancy, Subscription FSM, Mid-cycle proration, Metered usage, Invoicing, Idempotent webhooks | Days 91–100 | `Completed` |
+| **10** | **API Gateway, Webhook Relay & Notification Hub** | Token bucket rate limiting, Circuit breaker, Wildcard webhook relay, DLQ, Multi-channel fallback | Days 101–110 | `Completed` |
 
 ---
 
@@ -158,4 +159,18 @@ A multi-project repository demonstrating backend architectures, clean code princ
 
 ---
 
-*Roadmap completed across all 9 backend projects (Days 1–100).*
+### Project 10: API Gateway, Webhook Relay & Notification Hub (Days 101–110) - `Completed`
+- [x] **Day 101**: Project workspace initialization, config, Express app & health telemetry
+- [x] **Day 102**: `TokenBucketRateLimiter` & 3-state `CircuitBreakerRegistry` engines
+- [x] **Day 103**: `User` RBAC, `ApiKey` hashed credential store & `authenticateGateway` ingress middleware
+- [x] **Day 104**: `WebhookEndpoint` wildcard topic matcher & HMAC-SHA256 `webhookSigner.js`
+- [x] **Day 105**: `RelayDelivery` ledger & async `RelayJobQueue` with exponential backoff
+- [x] **Day 106**: Dead-letter queue (DLQ) replay & circuit breaker diagnostic/reset endpoints
+- [x] **Day 107**: `Notification` schema & `ChannelDispatcher` (`email`, `sms`, `slack`, `push`) fallback router
+- [x] **Day 108**: Gateway & notification `$facet` analytics overview endpoint
+- [x] **Day 109**: Comprehensive test suites (12 tests across 5 suites)
+- [x] **Day 110**: Root monorepo scripts & full documentation sync (`README.md`, `ROADMAP.md`, `CHANGELOG.md`)
+
+---
+
+*Roadmap completed across all 10 backend projects (Days 1–110).*

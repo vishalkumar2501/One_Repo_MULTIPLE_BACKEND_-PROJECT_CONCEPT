@@ -4,7 +4,7 @@
   "description": "Multi-project backend engineering portfolio showcasing RESTful APIs, authentication, MongoDB schemas, aggregation, RBAC, and advanced backend patterns in Node.js.",
   "private": true,
   "scripts": {
-    "test": "npm run test:project-01 && npm run test:project-02 && npm run test:project-03 && npm run test:project-04 && npm run test:project-05 && npm run test:project-06 && npm run test:project-07 && npm run test:project-08 && npm run test:project-09",
+    "test": "npm run test:project-01 && npm run test:project-02 && npm run test:project-03 && npm run test:project-04 && npm run test:project-05 && npm run test:project-06 && npm run test:project-07 && npm run test:project-08 && npm run test:project-09 && npm run test:project-10",
     "start:project-01": "npm --prefix projects/01-job-application-tracker start",
     "dev:project-01": "npm --prefix projects/01-job-application-tracker run dev",
     "test:project-01": "npm --prefix projects/01-job-application-tracker test",
@@ -31,7 +31,10 @@
     "test:project-08": "npm --prefix projects/08-recruiter-email-pipeline test",
     "start:project-09": "npm --prefix projects/09-saas-billing-subscriptions start",
     "dev:project-09": "npm --prefix projects/09-saas-billing-subscriptions run dev",
-    "test:project-09": "npm --prefix projects/09-saas-billing-subscriptions test"
+    "test:project-09": "npm --prefix projects/09-saas-billing-subscriptions test",
+    "start:project-10": "npm --prefix projects/10-api-gateway-webhook-relay start",
+    "dev:project-10": "npm --prefix projects/10-api-gateway-webhook-relay run dev",
+    "test:project-10": "npm --prefix projects/10-api-gateway-webhook-relay test"
   },
   "keywords": [
     "nodejs",

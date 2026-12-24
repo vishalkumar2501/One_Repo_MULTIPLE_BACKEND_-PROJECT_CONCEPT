@@ -4,6 +4,20 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 101–110] - 2026-12-24
+
+### Added
+- **Project 10 (API Gateway, Webhook Relay & Notification Hub) - Completed (Days 101–110)**:
+  - **Gateway Auth, Token Bucket & Circuit Breaker (`src/utils/rateLimiter.js`, `src/utils/circuitBreaker.js`, `src/models/apiKey.model.js`, `src/middleware/auth.js`)**:
+    - Scoped `gw_live_*` API key store with HMAC peppering, dual JWT/`X-Api-Key` gateway ingress (`authenticateGateway`) emitting `X-RateLimit-*` / `Retry-After` headers (`429`), and 3-state circuit breaker registry (`CLOSED` -> `OPEN` -> `HALF_OPEN`).
+  - **Webhook Relay, Exponential Retries & DLQ (`src/models/{webhookEndpoint,relayDelivery}.model.js`, `src/utils/relayQueue.js`, `src/services/relay.service.js`)**:
+    - Wildcard topic matching (`*`, `order.*`), HMAC-SHA256 outbound signatures (`X-Relay-Signature`), exponential retry queue with circuit short-circuiting, persistent attempt ledger, and DLQ replay (`POST /api/v1/relay/dlq/retry`).
+  - **Multi-Channel Notification Hub & Analytics (`src/models/notification.model.js`, `src/utils/channelDispatcher.js`, `src/services/notification.service.js`)**:
+    - Ordered multi-channel notification dispatch (`email`, `sms`, `slack`, `push`) with automatic fallback routing (`sent` / `fallback_sent`) and `$facet` relay + notification analytics (`GET /api/v1/notifications/analytics/overview`).
+  - **Tests, Root Scripts & Docs**:
+    - Added 12 passing tests across 5 suites; all 10 completed projects pass **570 tests across 154 suites**.
+    - Added `start:project-10`, `dev:project-10`, `test:project-10` to root `package.json` and synced `README.md`, `ROADMAP.md`, and `projects/10-api-gateway-webhook-relay/README.md`.
+
 ## [Days 91–100] - 2026-12-24
 
 ### Added

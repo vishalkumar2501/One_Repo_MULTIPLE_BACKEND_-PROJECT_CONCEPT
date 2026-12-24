@@ -30,6 +30,7 @@ A structured, production-focused monorepo housing multiple practical backend pro
 | **07** | [Asset Management API](projects/07-asset-management) | IT equipment & software license tracking, employee assignment lifecycle, depreciation schedules, and audit logs. | Express, MongoDB | ✅ *Completed* | 14 passing |
 | **08** | [Recruiter Email & Pipeline API](projects/08-recruiter-email-pipeline) | Candidate pipeline FSM, templated automated emails, async job queue with DLQ, signed webhooks, and funnel analytics. | Express, Background Tasks | ✅ *Completed* | 16 passing |
 | **09** | [Multi-Tenant SaaS Billing & Subscription API](projects/09-saas-billing-subscriptions) | Multi-tenant org isolation, subscription FSM, mid-cycle proration, idempotent usage metering, invoicing, and HMAC payment webhooks. | Express, Multi-Tenancy, ACID | ✅ *Completed* | 15 passing |
+| **10** | [API Gateway, Webhook Relay & Notification Hub](projects/10-api-gateway-webhook-relay) | Token bucket rate limiting, 3-state circuit breaker, wildcard webhook fan-out with DLQ, and multi-channel fallback notifications. | Express, Resilience Patterns | ✅ *Completed* | 12 passing |
 
 ---
 
@@ -57,7 +58,7 @@ Navigate to any individual project directory or use root scripts:
 git clone https://github.com/vishalkumar2501/One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT.git
 cd One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT
 
-# Run all automated tests across all 9 completed projects (558 tests total)
+# Run all automated tests across all 10 completed projects (570 tests total)
 npm test
 
 # Run individual projects in development mode
@@ -70,6 +71,7 @@ npm run dev:project-06   # Event Management & Booking API (Port 5005)
 npm run dev:project-07   # IT Asset Management API (Port 5006)
 npm run dev:project-08   # Recruiter Email & Pipeline API (Port 5007)
 npm run dev:project-09   # Multi-Tenant SaaS Billing & Subscription API (Port 5008)
+npm run dev:project-10   # API Gateway, Webhook Relay & Notification Hub (Port 5009)
 
 # Or run directly inside a project folder
 cd projects/03-blog-community-platform
