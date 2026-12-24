@@ -5,6 +5,7 @@ const authRoutes = require('./routes/auth.routes');
 const apiKeyRoutes = require('./routes/apiKey.routes');
 const endpointRoutes = require('./routes/endpoint.routes');
 const relayRoutes = require('./routes/relay.routes');
+const notificationRoutes = require('./routes/notification.routes');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -45,7 +46,9 @@ app.get('/', (_req, res) => {
         relayEvents: '/api/v1/relay/events',
         relayDeliveries: '/api/v1/relay/deliveries',
         relayDlqRetry: '/api/v1/relay/dlq/retry',
-        circuits: '/api/v1/relay/circuits'
+        circuits: '/api/v1/relay/circuits',
+        notifications: '/api/v1/notifications',
+        analyticsOverview: '/api/v1/notifications/analytics/overview'
       }
     },
     'Welcome to API Gateway, Webhook Relay & Notification Hub'
@@ -58,6 +61,7 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/api-keys', apiKeyRoutes);
 app.use('/api/v1/endpoints', endpointRoutes);
 app.use('/api/v1/relay', relayRoutes);
+app.use('/api/v1/notifications', notificationRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

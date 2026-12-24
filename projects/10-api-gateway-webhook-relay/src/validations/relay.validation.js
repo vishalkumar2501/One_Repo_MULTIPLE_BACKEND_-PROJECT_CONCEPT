@@ -1,5 +1,6 @@
 const Joi = require('joi');
 const { API_SCOPES } = require('../models/apiKey.model');
+const { CHANNELS, PRIORITIES, NOTIFICATION_STATUSES } = require('../models/notification.model');
 
 const objectIdSchema = Joi.string().hex().length(24);
 
@@ -68,10 +69,43 @@ const listDeliveriesQuerySchema = {
   })
 };
 
+const dispatchNotificationSchema = {
+  body: Joi.object({
+    recipient: Joi.string().trim().min(2).max(160).required(),
+    channel: Joi.string()
+      .valid(...CHANNELS)
+      .required(),
+    fallbackChannels: Joi.array()
+      .items(Joi.string().valid(...CHANNELS))
+      .default([]),
+    priority: Joi.string()
+      .valid(...PRIORITIES)
+      .default('normal'),
+    subject: Joi.string().trim().max(160).allow('').default(''),
+    message: Joi.string().trim().min(1).max(2000).required(),
+    metadata: Joi.object().default({})
+  })
+};
+
+const listNotificationsQuerySchema = {
+  query: Joi.object({
+    channel: Joi.string()
+      .valid(...CHANNELS)
+      .optional(),
+    status: Joi.string()
+      .valid(...NOTIFICATION_STATUSES)
+      .optional(),
+    page: Joi.number().integer().min(1).default(1),
+    limit: Joi.number().integer().min(1).max(100).default(20)
+  })
+};
+
 module.exports = {
   createApiKeySchema,
   createEndpointSchema,
   updateEndpointSchema,
   publishEventSchema,
-  listDeliveriesQuerySchema
+  listDeliveriesQuerySchema,
+  dispatchNotificationSchema,
+  listNotificationsQuerySchema
 };
