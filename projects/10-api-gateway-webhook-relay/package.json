@@ -1,0 +1,37 @@
+{
+  "name": "10-api-gateway-webhook-relay",
+  "version": "1.0.0",
+  "description": "API Gateway, Rate-Limited Webhook Relay & Multi-Channel Notification Hub with Token Bucket Rate Limiting, Circuit Breaker, Exponential Retries & DLQ - Project 10 of Multi-Backend Concept Series",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "api-gateway",
+    "rate-limiting",
+    "token-bucket",
+    "circuit-breaker",
+    "webhook-relay",
+    "notification-hub",
+    "dead-letter-queue",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest-api"
+  ],
+  "author": "Vishal Kumar",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "joi": "^18.2.9",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
