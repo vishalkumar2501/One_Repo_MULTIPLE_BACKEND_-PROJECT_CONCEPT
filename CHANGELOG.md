@@ -4,6 +4,20 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 111–120] - 2026-12-26
+
+### Added
+- **Project 11 (Real-Time Task & Team Collaboration API) - Completed (Days 111–120)**:
+  - **Workspaces, SSE Bus & Lexorank Ordering (`src/utils/eventBus.js`, `src/utils/lexorank.js`, `src/models/workspace.model.js`, `src/middleware/workspaceAccess.js`)**:
+    - Team workspace isolation with 4-tier member RBAC (`viewer`, `editor`, `maintainer`, `owner`), monotonic `taskKey` generation, numeric midpoint ordering (`computeInsertionPosition`), and workspace-scoped SSE pub/sub (`WorkspaceEventBus`) with `Last-Event-ID` replay buffering.
+  - **Kanban Boards, WIP Limits & Optimistic Moves (`src/models/{board,task,activityLog}.model.js`, `src/services/collab.service.js`)**:
+    - Customizable Kanban columns with WIP limit guards (`409 Conflict`), optimistic concurrency `version` checks on `PATCH /api/v1/tasks/:id/move`, immutable `ActivityLog` entries, and live SSE broadcasts.
+  - **Live SSE Streams, `@Mention` Comments & Analytics (`src/models/comment.model.js`, `src/controllers/stream.controller.js`, `src/services/feed.service.js`)**:
+    - Live `text/event-stream` endpoint (`GET /api/v1/workspaces/:workspaceId/events`), threaded comments with automatic `@mention` extraction, paginated activity feed, and `$facet` Kanban analytics (`GET /api/v1/feed/analytics`).
+  - **Tests, Root Scripts & Docs**:
+    - Added 13 passing tests across 5 suites; all 11 completed projects pass **583 tests across 159 suites**.
+    - Added `start:project-11`, `dev:project-11`, `test:project-11` to root `package.json` and synced `README.md`, `ROADMAP.md`, and `projects/11-realtime-task-collaboration/README.md`.
+
 ## [Days 101–110] - 2026-12-24
 
 ### Added

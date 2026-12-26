@@ -18,6 +18,7 @@ A multi-project repository demonstrating backend architectures, clean code princ
 | **08** | **Recruiter Email & Pipeline API** | Candidate stages, Templated mail triggers, Webhook listener, Async job queues, Resilient error handling | Days 81–90 | `Completed` |
 | **09** | **Multi-Tenant SaaS Billing & Subscription API** | Multi-tenancy, Subscription FSM, Mid-cycle proration, Metered usage, Invoicing, Idempotent webhooks | Days 91–100 | `Completed` |
 | **10** | **API Gateway, Webhook Relay & Notification Hub** | Token bucket rate limiting, Circuit breaker, Wildcard webhook relay, DLQ, Multi-channel fallback | Days 101–110 | `Completed` |
+| **11** | **Real-Time Task & Team Collaboration API** | Workspaces, Kanban WIP limits, Lexorank moves, Optimistic concurrency, SSE streams, `@mentions` | Days 111–120 | `Completed` |
 
 ---
 
@@ -173,4 +174,18 @@ A multi-project repository demonstrating backend architectures, clean code princ
 
 ---
 
-*Roadmap completed across all 10 backend projects (Days 1–110).*
+### Project 11: Real-Time Task & Team Collaboration API (Days 111–120) - `Completed`
+- [x] **Day 111**: Project workspace initialization, config, Express app & SSE stream diagnostics
+- [x] **Day 112**: `WorkspaceEventBus` (SSE pub/sub + `Last-Event-ID` replay) & `lexorank.js` ordering/mention helpers
+- [x] **Day 113**: `User` RBAC, `Workspace` schema & `requireWorkspace` isolation middleware
+- [x] **Day 114**: `Board` schema with column WIP limits & `ActivityLog` immutable audit model
+- [x] **Day 115**: `Task` schema with auto-incrementing `taskKey` & transactional creation
+- [x] **Day 116**: Drag-and-drop `moveTask` with WIP-limit enforcement, optimistic version guard & SSE broadcast
+- [x] **Day 117**: `Comment` threaded model with `@mention` extraction & live SSE endpoint (`/events`)
+- [x] **Day 118**: Workspace activity feed & `$facet` Kanban completion/priority analytics
+- [x] **Day 119**: Comprehensive test suites (13 tests across 5 suites)
+- [x] **Day 120**: Root monorepo scripts & full documentation sync (`README.md`, `ROADMAP.md`, `CHANGELOG.md`)
+
+---
+
+*Roadmap completed across all 11 backend projects (Days 1–120).*
