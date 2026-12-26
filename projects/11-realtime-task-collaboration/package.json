@@ -1,0 +1,37 @@
+{
+  "name": "11-realtime-task-collaboration",
+  "version": "1.0.0",
+  "description": "Real-Time Task & Team Collaboration REST API with Workspaces, Kanban Boards, WIP Limits, SSE Live Event Streams, @Mentions, and Activity Feeds - Project 11 of Multi-Backend Concept Series",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "task-collaboration",
+    "kanban",
+    "server-sent-events",
+    "sse",
+    "realtime",
+    "workspaces",
+    "activity-feed",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest-api"
+  ],
+  "author": "Vishal Kumar",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "joi": "^18.2.9",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
