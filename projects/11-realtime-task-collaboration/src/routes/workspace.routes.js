@@ -5,6 +5,10 @@ const {
   getWorkspace,
   addMember
 } = require('../controllers/workspace.controller');
+const {
+  streamWorkspaceEvents,
+  getRecentStreamEvents
+} = require('../controllers/stream.controller');
 const { authenticate } = require('../middleware/auth');
 const { requireWorkspace } = require('../middleware/workspaceAccess');
 const validate = require('../middleware/validate');
@@ -26,5 +30,7 @@ router.post(
   validate(addWorkspaceMemberSchema),
   addMember
 );
+router.get('/:workspaceId/events', requireWorkspace('viewer'), streamWorkspaceEvents);
+router.get('/:workspaceId/events/recent', requireWorkspace('viewer'), getRecentStreamEvents);
 
 module.exports = router;

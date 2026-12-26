@@ -128,6 +128,26 @@ const updateTaskSchema = {
   }).min(1)
 };
 
+const createCommentSchema = {
+  params: Joi.object({
+    taskId: objectIdSchema.required()
+  }),
+  body: Joi.object({
+    body: Joi.string().trim().min(1).max(2000).required(),
+    parentCommentId: objectIdSchema.allow(null).default(null)
+  })
+};
+
+const feedQuerySchema = {
+  query: Joi.object({
+    workspaceId: objectIdSchema.optional(),
+    taskId: objectIdSchema.optional(),
+    action: Joi.string().trim().optional(),
+    page: Joi.number().integer().min(1).default(1),
+    limit: Joi.number().integer().min(1).max(100).default(25)
+  })
+};
+
 module.exports = {
   createWorkspaceSchema,
   addWorkspaceMemberSchema,
@@ -135,5 +155,7 @@ module.exports = {
   updateColumnWipSchema,
   createTaskSchema,
   moveTaskSchema,
-  updateTaskSchema
+  updateTaskSchema,
+  createCommentSchema,
+  feedQuerySchema
 };
