@@ -2,6 +2,9 @@ const express = require('express');
 const config = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
+const workspaceRoutes = require('./routes/workspace.routes');
+const boardRoutes = require('./routes/board.routes');
+const taskRoutes = require('./routes/task.routes');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -36,7 +39,10 @@ app.get('/', (_req, res) => {
         health: '/api/v1/health',
         authRegister: '/api/v1/auth/register',
         authLogin: '/api/v1/auth/login',
-        authMe: '/api/v1/auth/me'
+        authMe: '/api/v1/auth/me',
+        workspaces: '/api/v1/workspaces',
+        boards: '/api/v1/boards',
+        tasks: '/api/v1/tasks'
       }
     },
     'Welcome to Real-Time Task & Team Collaboration API'
@@ -46,6 +52,9 @@ app.get('/', (_req, res) => {
 app.use('/health', healthRoutes);
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/workspaces', workspaceRoutes);
+app.use('/api/v1/boards', boardRoutes);
+app.use('/api/v1/tasks', taskRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
