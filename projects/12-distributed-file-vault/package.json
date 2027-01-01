@@ -1,0 +1,36 @@
+{
+  "name": "12-distributed-file-vault",
+  "version": "1.0.0",
+  "description": "Distributed File Vault & Presigned Sharing REST API with Chunked Multipart Uploads, SHA-256 Checksum Deduplication, HMAC Expiring Presigned URLs, Fine-Grained ACLs, and Storage Analytics - Project 12 of Multi-Backend Concept Series",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "file-vault",
+    "presigned-urls",
+    "chunked-upload",
+    "sha256-checksum",
+    "content-addressable-storage",
+    "acl",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest-api"
+  ],
+  "author": "Vishal Kumar",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "joi": "^18.2.9",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
