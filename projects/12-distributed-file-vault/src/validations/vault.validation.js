@@ -80,10 +80,22 @@ const updateAclSchema = {
   }).or('visibility', 'grant', 'revokeUserId')
 };
 
+const createShareSchema = {
+  params: Joi.object({
+    fileId: objectIdSchema.required()
+  }),
+  body: Joi.object({
+    expiresInSeconds: Joi.number().integer().min(10).max(604800).default(900),
+    maxDownloads: Joi.number().integer().min(1).max(10000).allow(null).optional(),
+    password: Joi.string().min(4).max(100).optional()
+  }).default({})
+};
+
 module.exports = {
   initUploadSchema,
   uploadPartSchema,
   completeUploadSchema,
   listFilesQuerySchema,
-  updateAclSchema
+  updateAclSchema,
+  createShareSchema
 };

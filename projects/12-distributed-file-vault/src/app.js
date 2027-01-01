@@ -3,6 +3,7 @@ const config = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
 const vaultRoutes = require('./routes/vault.routes');
+const shareRoutes = require('./routes/share.routes');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const ApiResponse = require('./utils/apiResponse');
@@ -39,7 +40,10 @@ app.get('/', (_req, res) => {
         authLogin: '/api/v1/auth/login',
         authMe: '/api/v1/auth/me',
         uploadInit: '/api/v1/vault/uploads/init',
-        vaultFiles: '/api/v1/vault/files'
+        vaultFiles: '/api/v1/vault/files',
+        createShare: '/api/v1/shares/files/:fileId',
+        presignedDownload: '/api/v1/shares/download/:token',
+        storageAnalytics: '/api/v1/shares/analytics/storage'
       }
     },
     'Welcome to Distributed File Vault & Presigned Sharing API'
@@ -50,6 +54,7 @@ app.use('/health', healthRoutes);
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/vault', vaultRoutes);
+app.use('/api/v1/shares', shareRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
