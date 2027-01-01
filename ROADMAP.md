@@ -19,6 +19,7 @@ A multi-project repository demonstrating backend architectures, clean code princ
 | **09** | **Multi-Tenant SaaS Billing & Subscription API** | Multi-tenancy, Subscription FSM, Mid-cycle proration, Metered usage, Invoicing, Idempotent webhooks | Days 91–100 | `Completed` |
 | **10** | **API Gateway, Webhook Relay & Notification Hub** | Token bucket rate limiting, Circuit breaker, Wildcard webhook relay, DLQ, Multi-channel fallback | Days 101–110 | `Completed` |
 | **11** | **Real-Time Task & Team Collaboration API** | Workspaces, Kanban WIP limits, Lexorank moves, Optimistic concurrency, SSE streams, `@mentions` | Days 111–120 | `Completed` |
+| **12** | **Distributed File Vault & Presigned Sharing API** | Chunked uploads, CAS SHA-256 dedup, HMAC expiring presigned URLs, ACLs, Access audits | Days 121–130 | `Completed` |
 
 ---
 
@@ -188,4 +189,18 @@ A multi-project repository demonstrating backend architectures, clean code princ
 
 ---
 
-*Roadmap completed across all 11 backend projects (Days 1–120).*
+### Project 12: Distributed File Vault & Presigned Sharing API (Days 121–130) - `Completed`
+- [x] **Day 121**: Project workspace initialization, config, Express app & CAS storage diagnostics
+- [x] **Day 122**: `ContentAddressableVault` (chunk staging, SHA-256 verification & dedup ref-counting) & `presignUrl.js` HMAC tokens
+- [x] **Day 123**: `User` RBAC with storage quotas & JWT auth middleware
+- [x] **Day 124**: `UploadSession` & `FileObject` models with fine-grained ACL hierarchy (`read`, `write`, `admin`)
+- [x] **Day 125**: Chunked multipart upload pipeline (`init` -> `parts` -> `complete` / `abort`)
+- [x] **Day 126**: Vault file listing, ACL grant/revoke, authenticated download & soft-delete CAS release
+- [x] **Day 127**: `ShareLink` expiring presigned download generator, password protection & download caps (`410 Gone`)
+- [x] **Day 128**: `AccessAudit` immutable log & `$facet` storage/deduplication analytics (`GET /api/v1/shares/analytics/storage`)
+- [x] **Day 129**: Comprehensive test suites (11 tests across 5 suites)
+- [x] **Day 130**: Root monorepo scripts & full documentation sync (`README.md`, `ROADMAP.md`, `CHANGELOG.md`)
+
+---
+
+*Roadmap completed across all 12 backend projects (Days 1–130).*

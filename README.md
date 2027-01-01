@@ -32,6 +32,7 @@ A structured, production-focused monorepo housing multiple practical backend pro
 | **09** | [Multi-Tenant SaaS Billing & Subscription API](projects/09-saas-billing-subscriptions) | Multi-tenant org isolation, subscription FSM, mid-cycle proration, idempotent usage metering, invoicing, and HMAC payment webhooks. | Express, Multi-Tenancy, ACID | ✅ *Completed* | 15 passing |
 | **10** | [API Gateway, Webhook Relay & Notification Hub](projects/10-api-gateway-webhook-relay) | Token bucket rate limiting, 3-state circuit breaker, wildcard webhook fan-out with DLQ, and multi-channel fallback notifications. | Express, Resilience Patterns | ✅ *Completed* | 12 passing |
 | **11** | [Real-Time Task & Team Collaboration API](projects/11-realtime-task-collaboration) | Workspaces, Kanban WIP limits, lexorank card moves, optimistic concurrency, SSE live stream with replay, `@mention` comments, and activity feeds. | Express, SSE, Kanban | ✅ *Completed* | 13 passing |
+| **12** | [Distributed File Vault & Presigned Sharing API](projects/12-distributed-file-vault) | Chunked multipart uploads, CAS SHA-256 deduplication, HMAC expiring presigned URLs, fine-grained ACLs, and access audits. | Express, CAS Storage, HMAC | ✅ *Completed* | 11 passing |
 
 ---
 
@@ -59,7 +60,7 @@ Navigate to any individual project directory or use root scripts:
 git clone https://github.com/vishalkumar2501/One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT.git
 cd One_Repo_MULTIPLE_BACKEND_-PROJECT_CONCEPT
 
-# Run all automated tests across all 11 completed projects (583 tests total)
+# Run all automated tests across all 12 completed projects (594 tests total)
 npm test
 
 # Run individual projects in development mode
@@ -74,6 +75,7 @@ npm run dev:project-08   # Recruiter Email & Pipeline API (Port 5007)
 npm run dev:project-09   # Multi-Tenant SaaS Billing & Subscription API (Port 5008)
 npm run dev:project-10   # API Gateway, Webhook Relay & Notification Hub (Port 5009)
 npm run dev:project-11   # Real-Time Task & Team Collaboration API (Port 5010)
+npm run dev:project-12   # Distributed File Vault & Presigned Sharing API (Port 5011)
 
 # Or run directly inside a project folder
 cd projects/03-blog-community-platform

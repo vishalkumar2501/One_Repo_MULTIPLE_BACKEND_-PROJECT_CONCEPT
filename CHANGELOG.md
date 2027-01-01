@@ -4,6 +4,20 @@ All notable changes across all backend projects in this repository will be docum
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Days 121–130] - 2027-01-01
+
+### Added
+- **Project 12 (Distributed File Vault & Presigned Sharing API) - Completed (Days 121–130)**:
+  - **CAS Storage, Presigned Tokens & Quota Auth (`src/utils/storageEngine.js`, `src/utils/presignUrl.js`, `src/models/user.model.js`)**:
+    - Content-Addressable Storage (`ContentAddressableVault`) with chunk staging, SHA-256 checksum verification, reference-counted blob deduplication, and constant-time HMAC-SHA256 expiring presigned URL tokens (`createPresignedToken`, `verifyPresignedToken`).
+  - **Chunked Uploads, FileObjects & Fine-Grained ACLs (`src/models/{uploadSession,fileObject,accessAudit}.model.js`, `src/services/vault.service.js`)**:
+    - Quota-enforced multipart upload sessions (`init` -> `parts` -> `complete` / `abort`), `private`/`shared`/`public` file visibility with per-user ACLs (`read`, `write`, `admin`), authenticated downloads (`X-Content-Sha256`), and soft-delete CAS reference release.
+  - **Presigned Share Links, Access Audits & Storage Analytics (`src/models/shareLink.model.js`, `src/services/share.service.js`)**:
+    - Expiring signed download links (`GET /api/v1/shares/download/:token`) with `maxDownloads` caps (`410 Gone`), optional bcrypt share passwords, instant revocation, immutable `AccessAudit` trails, and `$facet` storage/deduplication analytics (`GET /api/v1/shares/analytics/storage`).
+  - **Tests, Root Scripts & Docs**:
+    - Added 11 passing tests across 5 suites; all 12 completed projects pass **594 tests across 164 suites**.
+    - Added `start:project-12`, `dev:project-12`, `test:project-12` to root `package.json` and synced `README.md`, `ROADMAP.md`, and `projects/12-distributed-file-vault/README.md`.
+
 ## [Days 111–120] - 2026-12-26
 
 ### Added
